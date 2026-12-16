@@ -9,10 +9,10 @@ const loc = (href) => {
   const u = new URL(href);
   return { href, origin: u.origin, protocol: u.protocol, hostname: u.hostname, port: u.port };
 };
-const RENDER = loc('https://ai-based-wifi-coverage-optimizer-9uc2.onrender.com/web/');
+const RENDER = loc('https://wifi-coverage-optimizer.onrender.com/web/');
 
 test('production (Render) defaults to the page origin', () => {
-  assert.equal(defaultApiBase(RENDER), 'https://ai-based-wifi-coverage-optimizer-9uc2.onrender.com');
+  assert.equal(defaultApiBase(RENDER), 'https://wifi-coverage-optimizer.onrender.com');
   assert.equal(resolveApiBase(null, RENDER), RENDER.origin);
 });
 

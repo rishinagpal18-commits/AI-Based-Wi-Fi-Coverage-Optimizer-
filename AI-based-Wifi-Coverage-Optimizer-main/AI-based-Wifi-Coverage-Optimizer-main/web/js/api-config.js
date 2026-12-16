@@ -17,7 +17,7 @@
 export const API_BASE_STORAGE_KEY = 'wifi_twin_api_base';
 export const LOCAL_DEV_API_BASE = 'http://127.0.0.1:8000';
 export const LOCAL_DEV_API_PORT = '8000';
-export const STATIC_HOST_API_BASE = 'https://ai-based-wifi-coverage-optimizer-9uc2.onrender.com';
+export const STATIC_HOST_API_BASE = 'https://wifi-coverage-optimizer.onrender.com';
 
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]']);
 
