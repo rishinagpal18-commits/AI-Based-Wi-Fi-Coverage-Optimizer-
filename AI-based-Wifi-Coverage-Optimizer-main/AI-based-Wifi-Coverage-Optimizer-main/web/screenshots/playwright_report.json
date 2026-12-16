@@ -1,0 +1,28 @@
+{
+  "result": "passed",
+  "steps": [
+    "render editor",
+    "draw rectangular room (4 walls)",
+    "draw partition (5 walls total)",
+    "place router",
+    "drag selected wall endpoint",
+    "Ctrl+Z restores the original endpoint",
+    "Ctrl+Y restores the dragged endpoint",
+    "add and drag doorway",
+    "load 2BHK preset",
+    "export schema-v1 JSON"
+  ],
+  "wall_count_after_two_room_script": 5,
+  "router_count_after_two_room_script": 1,
+  "preset_2bhk_walls": 10,
+  "preset_2bhk_routers": 2,
+  "browser_errors": [],
+  "screenshots": [
+    "01-editor-start.png",
+    "02-two-room-house.png",
+    "03-wall-endpoint-dragged.png",
+    "04-after-undo.png",
+    "05-after-redo.png"
+  ],
+  "note": "Local browser navigation is blocked by this sandbox's Chromium policy; the exact local HTML, CSS and JS sources are injected into the Playwright page, with the preset JSON loaded from the repository."
+}

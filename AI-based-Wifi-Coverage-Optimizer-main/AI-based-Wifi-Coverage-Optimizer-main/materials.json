@@ -1,0 +1,43 @@
+{
+    "library_version": 1,
+    "unit": "dB_per_cm",
+    "frequency_keys_ghz": ["2.4", "5"],
+    "materials": {
+        "drywall": {
+            "label": "Drywall / plasterboard",
+            "loss_db_per_cm": { "2.4": 0.20, "5": 0.28 },
+            "surface_loss_db": { "2.4": 0.35, "5": 0.45 },
+            "source": { "type": "assumption", "note": "Initial tunable placeholder, not a measured material specification. Calibrate against site measurements." }
+        },
+        "brick": {
+            "label": "Brick / masonry",
+            "loss_db_per_cm": { "2.4": 0.35, "5": 0.50 },
+            "surface_loss_db": { "2.4": 0.55, "5": 0.70 },
+            "source": { "type": "assumption", "note": "Initial tunable placeholder; real loss varies with brick type, mortar, moisture, and construction. Calibrate against site measurements." }
+        },
+        "concrete_rcc": {
+            "label": "Concrete / reinforced cement concrete (RCC)",
+            "loss_db_per_cm": { "2.4": 0.70, "5": 0.95 },
+            "surface_loss_db": { "2.4": 0.90, "5": 1.10 },
+            "source": { "type": "assumption", "note": "Initial tunable placeholder; reinforcement and geometry can dominate measured attenuation. Calibrate against site measurements." }
+        },
+        "glass": {
+            "label": "Glass",
+            "loss_db_per_cm": { "2.4": 0.08, "5": 0.12 },
+            "surface_loss_db": { "2.4": 0.15, "5": 0.20 },
+            "source": { "type": "assumption", "note": "Initial tunable placeholder for ordinary glass; coated, laminated, and low-emissivity glass can behave very differently. Calibrate against site measurements." }
+        },
+        "wood": {
+            "label": "Wood",
+            "loss_db_per_cm": { "2.4": 0.18, "5": 0.25 },
+            "surface_loss_db": { "2.4": 0.20, "5": 0.25 },
+            "source": { "type": "assumption", "note": "Initial tunable placeholder; species, moisture, density, and door construction affect measured loss. Calibrate against site measurements." }
+        },
+        "metal_door": {
+            "label": "Metal door",
+            "loss_db_per_cm": { "2.4": 1.20, "5": 1.60 },
+            "surface_loss_db": { "2.4": 1.40, "5": 1.80 },
+            "source": { "type": "assumption", "note": "Equivalent per-thickness placeholder for a highly geometry-dependent barrier, not a universal metal-door measurement. Prefer field-calibrated whole-door loss when available." }
+        }
+    }
+}

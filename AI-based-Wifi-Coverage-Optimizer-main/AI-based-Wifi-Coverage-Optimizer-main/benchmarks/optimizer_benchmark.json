@@ -1,0 +1,334 @@
+{
+  "title": "wifi_twin router optimizer benchmark",
+  "seed": 20261010,
+  "time_budget_s_per_layout": 0.8,
+  "candidate_positions_per_layout": 48,
+  "note": "Exhaustive physics is exact only over the bounded legal candidate position pool, with two routers and their baseline band/channel/power held fixed. Optimizer additionally explores channels/powers and validates its top three proposals with the physics engine.",
+  "elapsed_total_s": 9.055,
+  "results": [
+    {
+      "layout": "1bhk",
+      "status": "ok",
+      "seed": 20261010,
+      "router_count": 2,
+      "candidate_positions": 14,
+      "exhaustive_evaluations": 91,
+      "optimizer_proposal_engine_used": "physics_fallback",
+      "optimizer_seconds": 1.0654,
+      "physics_grid_search_seconds": 0.08,
+      "optimizer_speedup_vs_exhaustive": 0.075,
+      "methods": {
+        "random": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0053
+        },
+        "centre": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0048
+        },
+        "optimizer": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 1.0654
+        },
+        "exhaustive_physics": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.08
+        }
+      }
+    },
+    {
+      "layout": "2bhk",
+      "status": "ok",
+      "seed": 20262019,
+      "router_count": 2,
+      "candidate_positions": 18,
+      "exhaustive_evaluations": 153,
+      "optimizer_proposal_engine_used": "physics_fallback",
+      "optimizer_seconds": 1.0841,
+      "physics_grid_search_seconds": 0.1551,
+      "optimizer_speedup_vs_exhaustive": 0.143,
+      "methods": {
+        "random": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.007
+        },
+        "centre": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0057
+        },
+        "optimizer": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 1.0841
+        },
+        "exhaustive_physics": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.1551
+        }
+      }
+    },
+    {
+      "layout": "3bhk",
+      "status": "ok",
+      "seed": 20263028,
+      "router_count": 2,
+      "candidate_positions": 33,
+      "exhaustive_evaluations": 528,
+      "optimizer_proposal_engine_used": "physics_fallback",
+      "optimizer_seconds": 1.1054,
+      "physics_grid_search_seconds": 0.4848,
+      "optimizer_speedup_vs_exhaustive": 0.439,
+      "methods": {
+        "random": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0075
+        },
+        "centre": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0079
+        },
+        "optimizer": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 1.1054
+        },
+        "exhaustive_physics": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.4848
+        }
+      }
+    },
+    {
+      "layout": "studio",
+      "status": "ok",
+      "seed": 20264037,
+      "router_count": 2,
+      "candidate_positions": 8,
+      "exhaustive_evaluations": 28,
+      "optimizer_proposal_engine_used": "physics_fallback",
+      "optimizer_seconds": 0.9435,
+      "physics_grid_search_seconds": 0.0323,
+      "optimizer_speedup_vs_exhaustive": 0.034,
+      "methods": {
+        "random": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0041
+        },
+        "centre": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0039
+        },
+        "optimizer": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.9435
+        },
+        "exhaustive_physics": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0323
+        }
+      }
+    },
+    {
+      "layout": "office_floor",
+      "status": "ok",
+      "seed": 20265046,
+      "router_count": 2,
+      "candidate_positions": 48,
+      "exhaustive_evaluations": 1128,
+      "optimizer_proposal_engine_used": "physics_fallback",
+      "optimizer_seconds": 1.1027,
+      "physics_grid_search_seconds": 0.7159,
+      "optimizer_speedup_vs_exhaustive": 0.649,
+      "methods": {
+        "random": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0052
+        },
+        "centre": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0053
+        },
+        "optimizer": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 1.1027
+        },
+        "exhaustive_physics": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.7159
+        }
+      }
+    },
+    {
+      "layout": "hostel_corridor",
+      "status": "ok",
+      "seed": 20266055,
+      "router_count": 2,
+      "candidate_positions": 46,
+      "exhaustive_evaluations": 1035,
+      "optimizer_proposal_engine_used": "physics_fallback",
+      "optimizer_seconds": 1.1344,
+      "physics_grid_search_seconds": 1.0458,
+      "optimizer_speedup_vs_exhaustive": 0.922,
+      "methods": {
+        "random": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.0112
+        },
+        "centre": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 0.016
+        },
+        "optimizer": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 1.1344
+        },
+        "exhaustive_physics": {
+          "score": 100.0,
+          "coverage_percentage": 100.0,
+          "dead_area_m2": 0.0,
+          "p5_throughput_mbps": 48.75,
+          "health_score": 100.0,
+          "coverage_gap_vs_exhaustive_pp": 0.0,
+          "objective_gap_vs_exhaustive": 0.0,
+          "elapsed_s": 1.0458
+        }
+      }
+    }
+  ]
+}

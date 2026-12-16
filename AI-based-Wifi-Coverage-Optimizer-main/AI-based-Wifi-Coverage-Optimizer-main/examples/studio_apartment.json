@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "layout_id": "studio-apartment",
+  "name": "Studio apartment",
+  "walls": [
+    {"id": "outer-south", "start": {"x": 0, "y": 0}, "end": {"x": 8, "y": 0}, "thickness_m": 0.20, "material": "brick", "openings": [{"kind": "closed_door", "offset_m": 0.7, "width_m": 0.9, "material": "wood"}]},
+    {"id": "outer-east", "start": {"x": 8, "y": 0}, "end": {"x": 8, "y": 6}, "thickness_m": 0.20, "material": "brick", "openings": [{"kind": "window", "offset_m": 1.1, "width_m": 1.5}]},
+    {"id": "outer-north", "start": {"x": 8, "y": 6}, "end": {"x": 0, "y": 6}, "thickness_m": 0.20, "material": "brick", "openings": [{"kind": "window", "offset_m": 2.0, "width_m": 1.4}]},
+    {"id": "outer-west", "start": {"x": 0, "y": 6}, "end": {"x": 0, "y": 0}, "thickness_m": 0.20, "material": "brick"},
+    {"id": "living-bedroom-partition", "start": {"x": 3.0, "y": 0.5}, "end": {"x": 3.0, "y": 5.4}, "thickness_m": 0.12, "material": "drywall", "openings": [{"kind": "doorway", "offset_m": 2.0, "width_m": 0.85}]},
+    {"id": "bathroom-south", "start": {"x": 4.8, "y": 0.5}, "end": {"x": 7.3, "y": 0.5}, "thickness_m": 0.10, "material": "drywall", "openings": [{"kind": "closed_door", "offset_m": 0.2, "width_m": 0.75}]},
+    {"id": "bathroom-west", "start": {"x": 4.8, "y": 0.5}, "end": {"x": 4.8, "y": 2.5}, "thickness_m": 0.10, "material": "drywall"},
+    {"id": "bathroom-north", "start": {"x": 4.8, "y": 2.5}, "end": {"x": 7.3, "y": 2.5}, "thickness_m": 0.10, "material": "drywall"},
+    {"id": "bathroom-east", "start": {"x": 7.3, "y": 2.5}, "end": {"x": 7.3, "y": 0.5}, "thickness_m": 0.10, "material": "drywall"}
+  ],
+  "routers": [
+    {"id": "router-main", "x": 2.4, "y": 3.2, "tx_power_dbm": 18, "band_ghz": 2.4, "channel": 1, "antenna_gain_dbi": 2}
+  ],
+  "room_labels": [
+    {"label": "Living / bedroom", "x": 1.6, "y": 4.7},
+    {"label": "Kitchen", "x": 5.9, "y": 4.7},
+    {"label": "Bathroom", "x": 6.0, "y": 1.5}
+  ]
+}

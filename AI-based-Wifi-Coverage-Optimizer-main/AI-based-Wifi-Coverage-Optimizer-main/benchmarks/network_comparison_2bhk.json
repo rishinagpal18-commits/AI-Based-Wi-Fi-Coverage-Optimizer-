@@ -1,0 +1,52 @@
+{
+  "scenario": "2BHK one router vs two routers",
+  "cell_size_m": 0.25,
+  "comparison_assumptions": {
+    "both_cases_use_2_4_ghz": true,
+    "one_router_channel": 1,
+    "two_router_channels": [
+      1,
+      6
+    ],
+    "transmit_power_and_antenna_gain": "inherited from the preset router records",
+    "rssi_scale_dbm": [
+      -85,
+      -25
+    ]
+  },
+  "one_router": {
+    "coverage_percentage": 100.0,
+    "dead_area_m2": 0.0,
+    "p5_throughput_mbps": 65.0,
+    "median_throughput_mbps": 65.0,
+    "median_sinr_db": 60.5699691772461,
+    "roaming_overlap_percentage": 0.0,
+    "health_score": 100.0,
+    "total_area_m2": 89.25,
+    "coverage_class_percentages": {
+      "dead": 0.0,
+      "poor": 0.0,
+      "fair": 0.0,
+      "good": 0.8403361344537815,
+      "excellent": 99.15966386554622
+    }
+  },
+  "two_routers": {
+    "coverage_percentage": 100.0,
+    "dead_area_m2": 0.0,
+    "p5_throughput_mbps": 65.0,
+    "median_throughput_mbps": 65.0,
+    "median_sinr_db": 64.88844108581543,
+    "roaming_overlap_percentage": 50.070028011204485,
+    "health_score": 100.0,
+    "total_area_m2": 89.25,
+    "coverage_class_percentages": {
+      "dead": 0.0,
+      "poor": 0.0,
+      "fair": 0.0,
+      "good": 0.0700280112044818,
+      "excellent": 99.92997198879551
+    }
+  },
+  "png": "examples/network_comparison/2bhk_one_vs_two.png"
+}

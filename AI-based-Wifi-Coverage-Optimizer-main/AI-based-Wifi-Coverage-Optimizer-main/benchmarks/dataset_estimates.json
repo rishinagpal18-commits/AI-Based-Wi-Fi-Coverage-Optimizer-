@@ -1,0 +1,78 @@
+{
+  "recorded_at_local_date": "2026-10-10",
+  "note": "Measured 4-sample pilots; mode totals are linear extrapolations, not full dataset runs or guarantees.",
+  "modes": {
+    "fast": {
+      "mode": "fast",
+      "measurement_environment": {
+        "python": "3.13.5",
+        "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+        "processor": "not reported by platform module",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      },
+      "pilot_samples": 4,
+      "pilot_resolution": 64,
+      "seed": 20261010,
+      "pilot_seconds_per_sample": [
+        0.014873400999931619,
+        0.007077674999891315,
+        0.01372905800008084,
+        0.010635144999923796
+      ],
+      "mean_seconds_per_sample": 0.011578819749956892,
+      "median_seconds_per_sample": 0.012182101500002318,
+      "estimated_single_worker_compute_time_seconds": 23.157639499913785,
+      "estimated_single_worker_compute_time_human": "23.2 seconds",
+      "requested_workers": 1,
+      "idealized_time_at_requested_workers_seconds": 23.157639499913785,
+      "idealized_time_at_requested_workers_human": "23.2 seconds",
+      "idealized_parallel_estimate_caveat": "The workers-divided result is a theoretical lower-bound illustration only; multiprocessing, serialization, storage, CPU/memory bandwidth, and process startup reduce scaling.",
+      "estimated_compressed_dataset_bytes_from_pilot": 87078500,
+      "pilot_compressed_bytes_per_sample": [
+        45196,
+        38987,
+        44811,
+        45163
+      ],
+      "estimated_raw_tensor_bytes": 229376000,
+      "method": "wall-clock timing of procedural generation + simulator + single-sample NPZ compression, then linear extrapolation; not a full dataset run"
+    },
+    "full": {
+      "mode": "full",
+      "measurement_environment": {
+        "python": "3.13.5",
+        "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+        "processor": "not reported by platform module",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0"
+      },
+      "pilot_samples": 4,
+      "pilot_resolution": 128,
+      "seed": 20261010,
+      "pilot_seconds_per_sample": [
+        0.030176410999956715,
+        0.016360512000119343,
+        0.031846706999658636,
+        0.025287563999881968
+      ],
+      "mean_seconds_per_sample": 0.025917798499904166,
+      "median_seconds_per_sample": 0.02773198749991934,
+      "estimated_single_worker_compute_time_seconds": 518.3559699980833,
+      "estimated_single_worker_compute_time_human": "8.6 minutes",
+      "requested_workers": 1,
+      "idealized_time_at_requested_workers_seconds": 518.3559699980833,
+      "idealized_time_at_requested_workers_human": "8.6 minutes",
+      "idealized_parallel_estimate_caveat": "The workers-divided result is a theoretical lower-bound illustration only; multiprocessing, serialization, storage, CPU/memory bandwidth, and process startup reduce scaling.",
+      "estimated_compressed_dataset_bytes_from_pilot": 3248640000,
+      "pilot_compressed_bytes_per_sample": [
+        168096,
+        146161,
+        166689,
+        168782
+      ],
+      "estimated_raw_tensor_bytes": 9175040000,
+      "method": "wall-clock timing of procedural generation + simulator + single-sample NPZ compression, then linear extrapolation; not a full dataset run"
+    }
+  }
+}

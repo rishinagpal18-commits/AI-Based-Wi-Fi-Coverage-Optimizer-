@@ -1,0 +1,4 @@
+# Optional FastAPI server; the stdlib adapter needs none of these packages.
+fastapi>=0.110
+httpx2>=0.27
+uvicorn>=0.27

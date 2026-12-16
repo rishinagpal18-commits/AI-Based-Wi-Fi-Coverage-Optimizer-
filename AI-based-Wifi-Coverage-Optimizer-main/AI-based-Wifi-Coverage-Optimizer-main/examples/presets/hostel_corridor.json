@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "walls": [
+    {
+      "id": "outer-south",
+      "start": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 0.8,
+          "width_m": 0.9,
+          "material": "wood"
+        }
+      ]
+    },
+    {
+      "id": "outer-east",
+      "start": {
+        "x": 20.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 20.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "outer-north",
+      "start": {
+        "x": 20.0,
+        "y": 8.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "outer-west",
+      "start": {
+        "x": 0.0,
+        "y": 8.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "corridor-south",
+      "start": {
+        "x": 0.0,
+        "y": 2.0
+      },
+      "end": {
+        "x": 20.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.1,
+          "width_m": 0.9
+        },
+        {
+          "kind": "doorway",
+          "offset_m": 7.1,
+          "width_m": 0.9
+        },
+        {
+          "kind": "doorway",
+          "offset_m": 11.1,
+          "width_m": 0.9
+        },
+        {
+          "kind": "doorway",
+          "offset_m": 15.1,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "corridor-north",
+      "start": {
+        "x": 20.0,
+        "y": 6.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 6.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.1,
+          "width_m": 0.9
+        },
+        {
+          "kind": "doorway",
+          "offset_m": 7.1,
+          "width_m": 0.9
+        },
+        {
+          "kind": "doorway",
+          "offset_m": 11.1,
+          "width_m": 0.9
+        },
+        {
+          "kind": "doorway",
+          "offset_m": 15.1,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "south-room-divider-4",
+      "start": {
+        "x": 4.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 4.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "north-room-divider-4",
+      "start": {
+        "x": 4.0,
+        "y": 6.0
+      },
+      "end": {
+        "x": 4.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "south-room-divider-8",
+      "start": {
+        "x": 8.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 8.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "north-room-divider-8",
+      "start": {
+        "x": 8.0,
+        "y": 6.0
+      },
+      "end": {
+        "x": 8.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "south-room-divider-12",
+      "start": {
+        "x": 12.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 12.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "north-room-divider-12",
+      "start": {
+        "x": 12.0,
+        "y": 6.0
+      },
+      "end": {
+        "x": 12.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "south-room-divider-16",
+      "start": {
+        "x": 16.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 16.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "north-room-divider-16",
+      "start": {
+        "x": 16.0,
+        "y": 6.0
+      },
+      "end": {
+        "x": 16.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    }
+  ],
+  "routers": [
+    {
+      "id": "ap-west",
+      "x": 3.0,
+      "y": 4.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 5.0,
+      "channel": 36,
+      "antenna_gain_dbi": 3.0
+    },
+    {
+      "id": "ap-east",
+      "x": 17.0,
+      "y": 4.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 5.0,
+      "channel": 44,
+      "antenna_gain_dbi": 3.0
+    }
+  ],
+  "layout_id": "preset-hostel-corridor",
+  "name": "Hostel corridor",
+  "room_labels": [
+    {
+      "label": "Room 1",
+      "x": 2.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 2",
+      "x": 6.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 3",
+      "x": 10.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 4",
+      "x": 14.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 5",
+      "x": 18.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 6",
+      "x": 10.0,
+      "y": 4.0
+    },
+    {
+      "label": "Room 7",
+      "x": 2.0,
+      "y": 7.0
+    },
+    {
+      "label": "Room 8",
+      "x": 6.0,
+      "y": 7.0
+    },
+    {
+      "label": "Room 9",
+      "x": 10.0,
+      "y": 7.0
+    },
+    {
+      "label": "Room 10",
+      "x": 14.0,
+      "y": 7.0
+    },
+    {
+      "label": "Room 11",
+      "x": 18.0,
+      "y": 7.0
+    }
+  ],
+  "metadata": {
+    "preset": true,
+    "notes": "Long corridor with repeated rooms on both sides and two access points.",
+    "synthetic_demo_data": true
+  }
+}

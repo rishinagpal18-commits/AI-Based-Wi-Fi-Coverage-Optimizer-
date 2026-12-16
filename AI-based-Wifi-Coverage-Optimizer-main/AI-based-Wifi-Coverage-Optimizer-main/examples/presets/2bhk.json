@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "walls": [
+    {
+      "id": "outer-south",
+      "start": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 1.0,
+          "width_m": 0.9,
+          "material": "wood"
+        }
+      ]
+    },
+    {
+      "id": "outer-east",
+      "start": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 10.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 2.8,
+          "width_m": 1.4
+        }
+      ]
+    },
+    {
+      "id": "outer-north",
+      "start": {
+        "x": 10.0,
+        "y": 8.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 4.5,
+          "width_m": 1.6
+        }
+      ]
+    },
+    {
+      "id": "outer-west",
+      "start": {
+        "x": 0.0,
+        "y": 8.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "partition-central",
+      "start": {
+        "x": 5.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 5.0,
+        "y": 8.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.4,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "left-horizontal",
+      "start": {
+        "x": 0.0,
+        "y": 4.0
+      },
+      "end": {
+        "x": 5.0,
+        "y": 4.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.2,
+          "width_m": 0.85
+        }
+      ]
+    },
+    {
+      "id": "right-horizontal",
+      "start": {
+        "x": 5.0,
+        "y": 4.0
+      },
+      "end": {
+        "x": 10.0,
+        "y": 4.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.4,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "bathroom-vertical",
+      "start": {
+        "x": 7.4,
+        "y": 0.0
+      },
+      "end": {
+        "x": 7.4,
+        "y": 2.3
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "bathroom-horizontal",
+      "start": {
+        "x": 5.0,
+        "y": 2.3
+      },
+      "end": {
+        "x": 7.4,
+        "y": 2.3
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 0.5,
+          "width_m": 0.75
+        }
+      ]
+    },
+    {
+      "id": "utility-horizontal",
+      "start": {
+        "x": 7.4,
+        "y": 2.3
+      },
+      "end": {
+        "x": 10.0,
+        "y": 2.3
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    }
+  ],
+  "routers": [
+    {
+      "id": "router-living",
+      "x": 4.0,
+      "y": 3.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 5.0,
+      "channel": 36,
+      "antenna_gain_dbi": 3.0
+    },
+    {
+      "id": "router-bedroom",
+      "x": 7.8,
+      "y": 5.8,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 2.4,
+      "channel": 11,
+      "antenna_gain_dbi": 3.0
+    }
+  ],
+  "layout_id": "preset-2bhk",
+  "name": "2BHK apartment",
+  "room_labels": [
+    {
+      "label": "Room 1",
+      "x": 6.2,
+      "y": 1.1499999999999995
+    },
+    {
+      "label": "Room 2",
+      "x": 8.699999999999998,
+      "y": 1.15
+    },
+    {
+      "label": "Room 3",
+      "x": 2.5,
+      "y": 2.0
+    },
+    {
+      "label": "Room 4",
+      "x": 7.5,
+      "y": 3.1499999999999995
+    },
+    {
+      "label": "Room 5",
+      "x": 2.5,
+      "y": 6.0
+    },
+    {
+      "label": "Room 6",
+      "x": 7.5,
+      "y": 6.0
+    }
+  ],
+  "metadata": {
+    "preset": true,
+    "notes": "Two-bedroom apartment with central hall, wet area and two access points.",
+    "synthetic_demo_data": true
+  }
+}

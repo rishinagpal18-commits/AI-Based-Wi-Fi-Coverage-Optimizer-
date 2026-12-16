@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+# Generated datasets and model artifacts
+/datasets/
+/models/
+/reports/rendered/
+/reports/*.tmp
+/ml_smoke_report.json
+*.pt
+*.onnx
+# Runtime-saved user layouts (keep only the directory marker in source archives)
+/data/layouts/*.json
+/data/layouts/*.json.tmp
+
+# Keep model guidance, but not large/ignored trained model binaries
+!/models/README.md
+
+# Runtime logs
+logs/

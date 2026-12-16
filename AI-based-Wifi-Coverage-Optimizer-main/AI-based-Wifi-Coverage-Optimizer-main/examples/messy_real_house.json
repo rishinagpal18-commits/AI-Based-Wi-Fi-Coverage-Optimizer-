@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "layout_id": "messy-real-house",
+  "name": "Messy real-house sketch with irregular partitions",
+  "walls": [
+    {"id": "front-main", "start": {"x": 0.2, "y": 0.1}, "end": {"x": 9.7, "y": 0.0}, "thickness_m": 0.23, "material": "brick", "openings": [{"kind": "closed_door", "offset_m": 0.9, "width_m": 0.92, "material": "metal_door"}]},
+    {"id": "right-slant", "start": {"x": 9.7, "y": 0.0}, "end": {"x": 10.1, "y": 7.4}, "thickness_m": 0.23, "material": "brick", "openings": [{"kind": "window", "offset_m": 2.3, "width_m": 1.25}]},
+    {"id": "back", "start": {"x": 10.1, "y": 7.4}, "end": {"x": 0.6, "y": 7.7}, "thickness_m": 0.20, "material": "concrete_rcc", "openings": [{"kind": "window", "offset_m": 5.5, "width_m": 1.2}]},
+    {"id": "left-bump-a", "start": {"x": 0.6, "y": 7.7}, "end": {"x": 0.1, "y": 5.4}, "thickness_m": 0.20, "material": "brick"},
+    {"id": "left-bump-b", "start": {"x": 0.1, "y": 5.4}, "end": {"x": 0.25, "y": 0.1}, "thickness_m": 0.20, "material": "brick"},
+    {"id": "hall-angle", "start": {"x": 3.0, "y": 0.25}, "end": {"x": 3.2, "y": 5.9}, "thickness_m": 0.12, "material": "drywall", "openings": [{"kind": "doorway", "offset_m": 1.8, "width_m": 0.82}]},
+    {"id": "kitchen-short-wall", "start": {"x": 3.1, "y": 3.7}, "end": {"x": 5.8, "y": 3.9}, "thickness_m": 0.10, "material": "wood", "openings": [{"kind": "doorway", "offset_m": 0.65, "width_m": 1.05}]},
+    {"id": "bedroom-top", "start": {"x": 5.8, "y": 3.9}, "end": {"x": 9.75, "y": 4.0}, "thickness_m": 0.15, "material": "brick", "openings": [{"kind": "closed_door", "offset_m": 2.1, "width_m": 0.85, "material": "wood"}]},
+    {"id": "bath-short-1", "start": {"x": 6.7, "y": 0.45}, "end": {"x": 6.65, "y": 2.15}, "thickness_m": 0.12, "material": "brick"},
+    {"id": "bath-short-2", "start": {"x": 6.65, "y": 2.15}, "end": {"x": 8.7, "y": 2.2}, "thickness_m": 0.12, "material": "brick", "openings": [{"kind": "closed_door", "offset_m": 0.2, "width_m": 0.75, "material": "metal_door"}]},
+    {"id": "utility-partial", "start": {"x": 8.7, "y": 2.2}, "end": {"x": 8.9, "y": 3.55}, "thickness_m": 0.09, "material": "glass"}
+  ],
+  "routers": [
+    {"id": "router-current", "x": 4.8, "y": 1.7, "tx_power_dbm": 19, "band_ghz": 2.4, "channel": 6, "antenna_gain_dbi": 2},
+    {"id": "router-old", "x": 8.1, "y": 5.2, "tx_power_dbm": 16, "band_ghz": 5, "channel": 149, "antenna_gain_dbi": 3},
+    {"id": "mesh-node", "x": 1.5, "y": 6.3, "tx_power_dbm": 14, "band_ghz": 5, "channel": 36, "antenna_gain_dbi": 2}
+  ],
+  "room_labels": [
+    {"label": "Living (rough sketch)", "x": 1.7, "y": 2.2},
+    {"label": "Kitchen / dining", "x": 4.6, "y": 5.5},
+    {"label": "Bedroom", "x": 7.7, "y": 5.2},
+    {"label": "Bathroom / utility", "x": 7.7, "y": 1.2}
+  ],
+  "background_image": {
+    "path": "assets/messy-house-reference.svg",
+    "scale": {
+      "pixel_start": [100, 100],
+      "pixel_end": [300, 100],
+      "distance_m": 4.0
+    }
+  },
+  "metadata": {
+    "notes": "Intentionally irregular example to exercise non-orthogonal walls, mixed materials, multiple access points, and editable opening assumptions.",
+    "is_synthetic_demo_data": true
+  }
+}

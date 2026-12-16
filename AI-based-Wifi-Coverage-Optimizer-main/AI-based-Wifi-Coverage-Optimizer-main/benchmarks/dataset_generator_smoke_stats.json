@@ -1,0 +1,189 @@
+{
+  "dataset_format_version": 1,
+  "generator_version": 1,
+  "mode": "fast",
+  "seed": 20261010,
+  "resolution": 32,
+  "requested_generated_layout_count": 6,
+  "generated_sample_count": 6,
+  "ood_sample_count": 12,
+  "ood_layout_count": 6,
+  "split_counts": {
+    "train": 4,
+    "val": 1,
+    "test": 1
+  },
+  "features": [
+    {
+      "name": "wall_loss_db",
+      "units": "dB",
+      "source": "propagation direct-ray wall-loss diagnostic"
+    },
+    {
+      "name": "router_position",
+      "units": "binary cell indicator",
+      "source": "nearest grid cell to router coordinate"
+    },
+    {
+      "name": "distance_to_router_m",
+      "units": "m"
+    },
+    {
+      "name": "band_ghz",
+      "units": "GHz (constant plane)"
+    },
+    {
+      "name": "tx_power_dbm",
+      "units": "dBm (constant plane)"
+    },
+    {
+      "name": "cell_size_m",
+      "units": "m (constant plane)"
+    }
+  ],
+  "target": {
+    "name": "rssi_dbm",
+    "units": "dBm",
+    "source": "core.propagation.predict_rssi_grid"
+  },
+  "channel_order": [
+    "wall_loss_db",
+    "router_position",
+    "distance_to_router_m",
+    "band_ghz",
+    "tx_power_dbm",
+    "cell_size_m"
+  ],
+  "input_shape_per_sample": [
+    6,
+    32,
+    32
+  ],
+  "target_shape_per_sample": [
+    32,
+    32
+  ],
+  "split_method": "group-by-layout-id with seeded shuffle; all samples from one layout stay in one split",
+  "ood_method": "hand-made examples/presets only; each router is inferred separately, never combined into a multi-router target",
+  "seed_policy": "numpy SeedSequence([base_seed, sample_index]); independent of worker scheduling/count",
+  "worker_count_reported_by_cli": 1,
+  "elapsed_seconds": 0.13054987900022752,
+  "generated_samples_per_second": 45.95944512510459,
+  "generated_layout_dimensions_m": {
+    "min": 11.8303,
+    "p05": 12.27965,
+    "median": 13.83405,
+    "mean": 14.297816666666664,
+    "p95": 16.72365,
+    "max": 17.1169
+  },
+  "rooms_per_layout": {
+    "min": 2.0,
+    "p05": 2.0,
+    "median": 4.5,
+    "mean": 4.0,
+    "p95": 5.75,
+    "max": 6.0
+  },
+  "walls_per_layout": {
+    "min": 5.0,
+    "p05": 5.0,
+    "median": 7.5,
+    "mean": 7.0,
+    "p95": 8.75,
+    "max": 9.0
+  },
+  "diagonal_fraction_of_internal_walls": 0.16666666666666666,
+  "wall_count_total": 42,
+  "internal_wall_count_total": 18,
+  "diagonal_internal_wall_count_total": 3,
+  "band_sample_counts": {
+    "2.4": 9,
+    "5.0": 9
+  },
+  "tx_power_dbm": {
+    "min": 14.31,
+    "p05": 15.381,
+    "median": 18.0,
+    "mean": 17.976111111111113,
+    "p95": 20.3305,
+    "max": 20.9
+  },
+  "cell_size_m": {
+    "min": 0.2375,
+    "p05": 0.290625,
+    "median": 0.4462796875,
+    "mean": 0.45588003472222227,
+    "p95": 0.64375,
+    "max": 0.64375
+  },
+  "per_sample_rssi_min_dbm": {
+    "min": -92.06450653076172,
+    "p05": -89.90232162475586,
+    "median": -73.8877182006836,
+    "mean": -72.78557374742296,
+    "p95": -56.81039047241212,
+    "max": -50.92500686645508
+  },
+  "per_sample_rssi_p05_dbm": {
+    "min": -80.05169677734375,
+    "p05": -73.87937850952149,
+    "median": -63.30765914916992,
+    "mean": -63.63943184746636,
+    "p95": -48.866417312622076,
+    "max": -46.90864562988281
+  },
+  "per_sample_rssi_median_dbm": {
+    "min": -57.376434326171875,
+    "p05": -57.31759605407715,
+    "median": -44.344505310058594,
+    "mean": -44.55727269914415,
+    "p95": -32.539855861663824,
+    "max": -30.138032913208008
+  },
+  "per_sample_rssi_mean_dbm": {
+    "min": -55.54714584350586,
+    "p05": -55.532486534118654,
+    "median": -45.240699768066406,
+    "mean": -45.19158384535048,
+    "p95": -34.12511348724366,
+    "max": -31.770366668701172
+  },
+  "per_sample_rssi_max_dbm": {
+    "min": -17.696359634399414,
+    "p05": -17.53049964904785,
+    "median": -9.224197387695312,
+    "mean": -8.031626257631514,
+    "p95": 1.5197751224040932,
+    "max": 4.715775012969971
+  },
+  "per_sample_wall_loss_mean_db": {
+    "min": 4.153900146484375,
+    "p05": 4.302653551101685,
+    "median": 9.1558518409729,
+    "mean": 9.786262379752266,
+    "p95": 16.147574520111085,
+    "max": 16.214656829833984
+  },
+  "estimated_raw_tensor_bytes": 516096,
+  "actual_compressed_npz_bytes": 211854,
+  "approx_compression_ratio_raw_over_compressed": 2.436092780877397,
+  "shard_count": 10,
+  "split_group_leakage_check": "passed",
+  "caveat": "RSSI summaries are aggregated per-sample image statistics; they are not pooled per-pixel percentiles. Labels are from the synthetic propagation model, not measured RF observations.",
+  "shard_size": 2,
+  "include_ood_presets": true,
+  "ood_preset_names": [
+    "1bhk",
+    "2bhk",
+    "3bhk",
+    "studio",
+    "office_floor",
+    "hostel_corridor"
+  ],
+  "generated_split_ratios": {
+    "train": 0.6666666666666666,
+    "val": 0.16666666666666666,
+    "test": 0.16666666666666666
+  }
+}

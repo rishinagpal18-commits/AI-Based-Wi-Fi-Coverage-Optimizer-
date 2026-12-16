@@ -1,0 +1,19 @@
+2026-10-10 12:48:47,191 INFO root wifi_twin stdlib API listening at http://127.0.0.1:49147
+2026-10-10 12:48:47,191 INFO root Routes: /api/health, /api/predict, /api/optimize, /api/optimize/stream, /api/analyze, /api/calibrate, /api/site-report, /api/materials, /api/presets, /api/layouts CRUD
+2026-10-10 12:48:47,191 INFO root Offline physics fallback enabled; NumPy/SciPy are required for the RF engine.
+2026-10-10 12:48:47,254 INFO root http "GET /api/health HTTP/1.1" 200 -
+2026-10-10 12:48:47,254 INFO root request method=GET path=/api/health status=200 elapsed_ms=0.530
+2026-10-10 12:48:48,595 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:48,595 INFO root request method=POST path=/api/predict status=200 elapsed_ms=4.370
+2026-10-10 12:48:48,720 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:48,720 INFO root request method=POST path=/api/predict status=200 elapsed_ms=1.618
+2026-10-10 12:48:48,742 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:48,742 INFO root request method=POST path=/api/predict status=200 elapsed_ms=0.858
+2026-10-10 12:48:49,726 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:49,726 INFO root request method=POST path=/api/predict status=200 elapsed_ms=2.727
+2026-10-10 12:48:50,146 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:50,146 INFO root request method=POST path=/api/predict status=200 elapsed_ms=4.805
+2026-10-10 12:48:50,690 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:50,690 INFO root request method=POST path=/api/predict status=200 elapsed_ms=0.699
+2026-10-10 12:48:50,831 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:50,832 INFO root request method=POST path=/api/predict status=200 elapsed_ms=3.853

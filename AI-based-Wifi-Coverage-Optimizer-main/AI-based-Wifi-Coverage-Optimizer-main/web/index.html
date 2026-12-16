@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>wifi_twin · Floor Plan Editor</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="wifi twin home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span><strong>wifi_twin</strong><small>FLOOR PLAN STUDIO</small></span>
+    </a>
+    <div class="project-name-wrap"><input id="layoutName" class="project-name" aria-label="Layout name" value="My floor plan"></div>
+    <div class="top-actions">
+      <button class="button button-quiet" id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶ <span>Undo</span></button>
+      <button class="button button-quiet" id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷ <span>Redo</span></button>
+      <span class="top-divider"></span>
+      <button class="button button-quiet" id="importBtn">Import JSON</button>
+      <button class="button button-quiet" id="backgroundBtn">Floor-plan photo</button>
+      <button class="button button-primary" id="exportBtn">Export JSON <span aria-hidden="true">↓</span></button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <input id="backgroundFile" type="file" accept="image/*" hidden>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="leftbar" aria-label="Drawing tools">
+      <div class="tool-section-label">BUILD</div>
+      <button class="tool-button active" data-tool="select" title="Select / move (V)" aria-label="Select tool"><span class="tool-icon">↖</span><span>Select</span><kbd>V</kbd></button>
+      <button class="tool-button" data-tool="wall" title="Draw walls (W)" aria-label="Wall tool"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 19 19 4M6 4h4M4 8v4M15 20h5v-5"/></svg></span><span>Wall</span><kbd>W</kbd></button>
+      <button class="tool-button" data-tool="room" title="Draw room rectangle (R)" aria-label="Room tool"><span class="tool-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/></svg></span><span>Room</span><kbd>R</kbd></button>
+      <button class="tool-button" data-tool="opening" title="Add opening to a wall (O)" aria-label="Opening tool"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 12h5m6 0h5"/></svg></span><span>Opening</span><kbd>O</kbd></button>
+      <button class="tool-button" data-tool="router" title="Place router (A)" aria-label="Router tool"><span class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="16" r="2"/><path d="M7 12a7 7 0 0 1 10 0M4 9a11 11 0 0 1 16 0M9.5 19h5"/></svg></span><span>Router</span><kbd>A</kbd></button>
+      <div class="tool-divider"></div>
+      <div class="tool-section-label">VIEW</div>
+      <button class="tool-button compact" id="gridToggle" aria-pressed="true" title="Toggle grid"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></span><span>Grid</span><span class="toggle-dot on"></span></button>
+      <button class="tool-button compact" id="fitBtn" title="Fit drawing to view"><span class="tool-icon">⌗</span><span>Fit view</span></button>
+      <div class="tool-spacer"></div>
+      <button class="tool-button compact" id="calibrateBtn" title="Calibrate background image scale"><span class="tool-icon">↔</span><span>Scale photo</span></button>
+      <div class="left-help"><strong>Quick tip</strong><span>Hold <kbd>Shift</kbd> to draw square corners. Hold <kbd>Space</kbd> to pan.</span></div>
+    </aside>
+
+    <section class="workspace" aria-label="Floor plan canvas workspace">
+      <div class="canvas-toolbar">
+        <div class="tool-mode"><span class="live-dot"></span><span id="modeLabel">Select and edit</span><span class="toolbar-separator">/</span><span id="selectionLabel">Nothing selected</span></div>
+        <div class="canvas-actions">
+          <div id="openingToolOptions" class="opening-tool-options" hidden><label class="preset-label" for="openingToolKind">Opening</label><select id="openingToolKind" aria-label="Opening type"><option value="doorway">Doorway</option><option value="closed_door">Closed door</option><option value="window">Window</option></select></div><label class="preset-label" for="presetSelect">Start from</label>
+          <select id="presetSelect" aria-label="Load preset">
+            <option value="">Choose a preset…</option>
+            <option value="studio">Studio</option><option value="1bhk">1BHK apartment</option><option value="2bhk">2BHK apartment</option><option value="3bhk">3BHK apartment</option><option value="office_floor">Office floor</option><option value="hostel_corridor">Hostel corridor</option>
+          </select>
+          <span class="toolbar-separator"></span>
+          <button class="icon-button" id="zoomOutBtn" title="Zoom out">−</button><span id="zoomLabel" class="zoom-label">100%</span><button class="icon-button" id="zoomInBtn" title="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="editorCanvas" aria-label="Interactive floor plan canvas" tabindex="0"></canvas>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">⌂</div><strong>Start with your floor plan</strong><span>Draw a room, chain walls, or choose a preset above.</span><button class="button button-primary" id="emptyRoomBtn">Draw first room</button></div>
+        <div class="canvas-toast" id="canvasToast" role="status" aria-live="polite"></div>
+        <div class="canvas-legend"><span><i class="legend-wall"></i> Wall</span><span><i class="legend-opening"></i> Opening</span><span><i class="legend-router"></i> Router</span></div>
+      </div>
+      <footer class="statusbar">
+        <div><span id="statusMessage">Ready · all dimensions in metres</span><span class="status-divider">|</span><span id="coordinateLabel">x — · y —</span></div>
+        <div><span id="wallCount">0 walls</span><span class="status-divider">·</span><span id="routerCount">0 routers</span><span class="status-divider">·</span><span id="scaleLabel">Grid 0.25 m</span></div>
+      </footer>
+    </section>
+
+    <aside class="inspector" aria-label="Properties panel">
+      <div class="inspector-tabs"><button class="inspector-tab active" data-panel="properties">Properties</button><button class="inspector-tab" data-panel="routers">Routers <span class="tab-count" id="routerTabCount">0</span></button><button class="inspector-tab" data-panel="wifi">WiFi</button><button class="inspector-tab" data-panel="optimizer">Optimize</button><button class="inspector-tab" data-panel="calibration">Survey</button></div>
+      <section id="propertiesPanel" class="inspector-content">
+        <div class="panel-heading"><div><span class="eyebrow">INSPECTOR</span><h2 id="inspectorTitle">Canvas</h2></div><span class="selection-chip" id="selectionTypeChip">READY</span></div>
+        <p class="panel-description" id="inspectorDescription">Select a wall or router to edit its properties. Use the tools to draw your home to scale.</p>
+        <div id="wallProperties" class="property-group" hidden>
+          <div class="group-title">WALL CONSTRUCTION</div>
+          <label class="field-label" for="wallMaterial">Material</label>
+          <select id="wallMaterial"><option value="drywall">Drywall / partition</option><option value="brick">Brick</option><option value="concrete_rcc">Concrete / RCC</option><option value="glass">Glass</option><option value="wood">Wood</option><option value="metal_door">Metal door</option></select>
+          <label class="field-label" for="wallThickness">Thickness <span>metres</span></label>
+          <div class="input-unit"><input id="wallThickness" type="number" min="0.03" max="1" step="0.01" value="0.10"><span>m</span></div>
+          <div class="preset-chips"><button data-thickness="0.10" data-material="drywall">10 cm partition</button><button data-thickness="0.23" data-material="brick">23 cm brick</button><button data-thickness="0.15" data-material="concrete_rcc">15 cm RCC</button></div>
+          <div class="field-help">Changes apply to every selected wall.</div>
+          <div class="group-title group-spaced">OPENINGS ON THIS WALL</div>
+          <div id="openingList" class="opening-list"></div>
+          <div class="opening-actions"><button class="button button-small" id="addDoorwayBtn">+ Doorway</button><button class="button button-small" id="addWindowBtn">+ Window</button></div>
+          <div class="opening-actions"><button class="button button-small" id="addClosedDoorBtn">+ Closed door</button></div>
+        </div>
+        <div id="openingProperties" class="property-group" hidden>
+          <div class="group-title">OPENING</div>
+          <label class="field-label" for="openingKind">Type</label>
+          <select id="openingKind"><option value="doorway">Doorway (open gap)</option><option value="closed_door">Closed door</option><option value="window">Window</option></select>
+          <div class="field-row"><div><label class="field-label" for="openingOffset">Offset from start</label><div class="input-unit"><input id="openingOffset" type="number" min="0" step="0.05"><span>m</span></div></div><div><label class="field-label" for="openingWidth">Width</label><div class="input-unit"><input id="openingWidth" type="number" min="0.1" step="0.05"><span>m</span></div></div></div>
+          <label class="field-label" for="openingMaterial">Replacement material</label><select id="openingMaterial"><option value="">Default for type</option><option value="glass">Glass</option><option value="wood">Wood</option><option value="metal_door">Metal door</option></select>
+          <button class="button button-danger button-full" id="deleteOpeningBtn">Delete opening</button>
+        </div>
+        <div id="routerProperties" class="property-group" hidden>
+          <div class="group-title">ACCESS POINT</div>
+          <label class="field-label" for="routerName">Name</label><input id="routerName" type="text" maxlength="48" placeholder="Living room router">
+          <div class="field-row"><div><label class="field-label" for="routerPower">Transmit power</label><div class="input-unit"><input id="routerPower" type="number" min="-10" max="30" step="1"><span>dBm</span></div></div><div><label class="field-label" for="routerGain">Antenna gain</label><div class="input-unit"><input id="routerGain" type="number" min="-5" max="20" step="1"><span>dBi</span></div></div></div>
+          <div class="field-row"><div><label class="field-label" for="routerBand">Band</label><select id="routerBand"><option value="2.4">2.4 GHz</option><option value="5">5 GHz</option></select></div><div><label class="field-label" for="routerChannel">Channel</label><select id="routerChannel"></select></div></div>
+          <div class="field-row"><div><label class="field-label" for="routerX">X position</label><div class="input-unit"><input id="routerX" type="number" step="0.05"><span>m</span></div></div><div><label class="field-label" for="routerY">Y position</label><div class="input-unit"><input id="routerY" type="number" step="0.05"><span>m</span></div></div></div>
+          <div class="field-help">Use different channels for nearby access points where possible.</div>
+        </div>
+        <div id="multiProperties" class="property-group" hidden>
+          <div class="group-title">MULTIPLE SELECTION</div><div class="multi-summary" id="multiSummary">0 items selected</div>
+          <button class="button button-danger button-full" id="deleteSelectedBtn">Delete selected</button>
+        </div>
+        <div id="canvasProperties" class="property-group">
+          <div class="group-title">PROJECT SETTINGS</div>
+          <label class="field-label" for="gridSize">Snap grid</label><select id="gridSize"><option value="0.1">0.10 m — fine</option><option value="0.25" selected>0.25 m — default</option><option value="0.5">0.50 m</option><option value="1">1.00 m</option></select>
+          <label class="field-label" for="defaultMaterial">New wall material</label><select id="defaultMaterial"><option value="drywall">Drywall / partition</option><option value="brick">Brick</option><option value="concrete_rcc">Concrete / RCC</option><option value="glass">Glass</option><option value="wood">Wood</option><option value="metal_door">Metal door</option></select>
+          <label class="field-label" for="defaultThickness">New wall thickness</label><div class="input-unit"><input id="defaultThickness" type="number" min="0.03" max="1" step="0.01" value="0.10"><span>m</span></div>
+          <div class="settings-callout"><span class="callout-icon">i</span><span>Scale first if you are tracing a photo. All wall endpoints and opening offsets are stored in metres.</span></div>
+        </div>
+      </section>
+      <section id="wifiPanel" class="inspector-content wifi-panel" hidden aria-label="Wi-Fi heatmap controls">
+        <div class="panel-heading"><div><span class="eyebrow">LIVE ANALYSIS</span><h2>WiFi heatmap</h2></div><span class="selection-chip" id="predictionStatus">IDLE</span></div>
+        <p class="panel-description">Predictions refresh while you edit. Dragging uses a coarser grid; releasing triggers a sharper result.</p>
+        <label class="field-label" for="apiBase">API server</label>
+        <div class="api-row"><input id="apiBase" type="url" value="http://127.0.0.1:8000" aria-label="API server base URL"><button class="button button-small" id="refreshPredictionBtn">Refresh</button></div>
+        <div class="field-row">
+          <div><label class="field-label" for="predictionEngine">Engine</label><select id="predictionEngine"><option value="physics">Physics</option><option value="ai">AI (fallback enabled)</option></select></div>
+          <div><label class="field-label" for="heatmapMode">View mode</label><select id="heatmapMode"><option value="signal">Signal (dBm)</option><option value="best-server">Best-server</option><option value="sinr">SINR (dB)</option><option value="throughput">Throughput (Mbps)</option><option value="coverage">Coverage classes</option><option value="confidence">Calibration confidence</option></select></div>
+        </div>
+        <label class="field-label" for="heatmapOpacity">Overlay opacity <span id="heatmapOpacityValue">68%</span></label><input id="heatmapOpacity" type="range" min="0" max="100" value="68">
+        <div class="heatmap-toggles"><label><input type="checkbox" id="contourToggle" checked> RSSI contours −67 / −75 / −82 dBm</label><label><input type="checkbox" id="deadZoneToggle" checked> Highlight dead / weak zones</label></div>
+        <div class="heatmap-legend-wrap"><div class="group-title">LEGEND</div><div id="heatmapLegend" class="heatmap-legend"><span>Run prediction to show legend</span></div></div>
+        <div class="probe-card"><div class="group-title">HOVER PROBE</div><div id="probeStatus">Move the pointer over the floor plan.</div><div class="probe-values"><span>RSSI <b id="probeRssi">—</b></span><span>SINR <b id="probeSinr">—</b></span><span>Rate <b id="probeMbps">—</b></span></div><div class="field-help" id="probeServer">Serving router: —</div></div>
+        <div class="group-title group-spaced">NETWORK SUMMARY</div>
+        <div class="wifi-stats-grid"><div class="wifi-stat"><span>Coverage</span><strong id="wifiCoverage">—</strong></div><div class="wifi-stat"><span>Dead area</span><strong id="wifiDeadArea">—</strong></div><div class="wifi-stat"><span>P5 throughput</span><strong id="wifiP5">—</strong></div><div class="wifi-stat"><span>Health score</span><strong id="wifiHealth">—</strong></div></div>
+        <div class="group-title group-spaced">A / B SNAPSHOTS</div>
+        <div class="snapshot-actions"><button class="button button-small" id="captureABtn" disabled>Capture A</button><button class="button button-small" id="captureBBtn" disabled>Capture B</button></div>
+        <div class="snapshot-state" id="snapshotState">Capture two predictions to compare side by side.</div>
+        <div class="snapshot-actions"><button class="button button-small" id="compareToggleBtn" disabled>Compare A / B</button><button class="button button-small" id="clearSnapshotsBtn">Clear</button></div>
+        <button class="button button-primary button-full" id="exportHeatmapPngBtn" disabled>Export heatmap PNG</button>
+        <button class="button button-full" id="exportSiteReportBtn">Export WiFi site report (PDF)</button>
+        <div class="field-help">The PDF includes the current layout, modelled heatmaps, network metrics, heuristic router recommendations, assumptions and confidence notes. Report generation runs locally.</div>
+        <div class="field-help">The overlay is a simulator estimate, not measured RF data. SINR does not model full CSMA/CA airtime contention.</div>
+      </section>
+      <section id="optimizerPanel" class="inspector-content optimizer-panel" hidden aria-label="Router placement optimizer">
+        <div class="panel-heading"><div><span class="eyebrow" id="optimizerEyebrow">MODEL PROPOSES · PHYSICS VERIFIES</span><h2>Optimize placement</h2></div><span class="selection-chip" id="optimizerStatus">READY</span></div>
+        <p class="panel-description">Greedy coverage seeding followed by time-bounded simulated annealing. Finalists are re-scored with the physics engine before you apply a suggestion.</p>
+        <div class="field-row"><div><label class="field-label" for="optimizerRouterCount">Router count N</label><input type="number" id="optimizerRouterCount" min="1" max="16" value="2"></div><div><label class="field-label" for="optimizerObjective">Objective preset</label><select id="optimizerObjective"><option value="balanced">Balanced</option><option value="max_coverage">Max coverage</option><option value="min_cost">Min cost / power</option></select></div></div>
+        <label class="check-row"><input type="checkbox" id="optimizerFindMinimum"> Find minimum N for target coverage</label>
+        <div class="field-row"><div><label class="field-label" for="optimizerTarget">Target coverage</label><div class="input-unit"><input type="number" id="optimizerTarget" min="1" max="100" value="95"><span>%</span></div></div><div><label class="field-label" for="optimizerBudget">Time budget</label><div class="input-unit"><input type="number" id="optimizerBudget" min="0.1" max="120" step="0.5" value="10"><span>s</span></div></div></div>
+        <div class="field-row"><div><label class="field-label" for="optimizerWallClearance">Min wall clearance</label><div class="input-unit"><input type="number" id="optimizerWallClearance" min="0" max="5" step="0.05" value="0.30"><span>m</span></div></div><div><label class="field-label" for="optimizerSeed">Fixed seed</label><input type="number" id="optimizerSeed" value="20261010"></div></div>
+        <div class="optimizer-progress-wrap"><div class="optimizer-progress-label"><span id="optimizerProgressLabel">Ready to search</span><strong id="optimizerProgressPct">0%</strong></div><div class="optimizer-progress-track"><div id="optimizerProgressBar" class="optimizer-progress-bar"></div></div></div>
+        <button class="button button-primary button-full" id="runOptimizerBtn">Find router positions</button>
+        <button class="button button-quiet button-full" id="clearOptimizerGhostsBtn" disabled>Hide suggestions</button>
+        <div id="optimizerError" class="optimizer-error" hidden></div>
+        <div class="group-title group-spaced">BEFORE / VERIFIED AFTER</div>
+        <div class="optimizer-metrics"><div><span>Coverage</span><strong id="optimizerBeforeCoverage">—</strong><small id="optimizerAfterCoverage">After: —</small></div><div><span>Dead area</span><strong id="optimizerBeforeDead">—</strong><small id="optimizerAfterDead">After: —</small></div><div><span>P5 throughput</span><strong id="optimizerBeforeP5">—</strong><small id="optimizerAfterP5">After: —</small></div><div><span>Health score</span><strong id="optimizerBeforeHealth">—</strong><small id="optimizerAfterHealth">After: —</small></div></div>
+        <div class="group-title group-spaced">PER-ROUTER EXPLANATIONS</div><div id="optimizerExplanations" class="optimizer-explanations"><span class="muted-note">Run optimization to see router recommendations.</span></div>
+        <button class="button button-primary button-full" id="applyOptimizerBtn" disabled>Apply verified positions</button>
+        <p class="field-help">Ghost routers are not committed until Apply. If no ONNX model is available, the proposed-scoring stage explicitly falls back to physics; final verification always uses physics.</p>
+      </section>
+      <section id="calibrationPanel" class="inspector-content" hidden aria-label="Survey calibration">
+        <div class="panel-heading"><div><span class="eyebrow">REAL MEASUREMENTS</span><h2>Survey & calibrate</h2></div><span class="selection-chip" id="surveyCount">0 points</span></div>
+        <p class="panel-description">Import phone-app CSV or click the map to record a manual RSSI reading. Calibrate fits bounded global parameters and a spatial residual correction.</p>
+        <button class="button button-small" id="surveyAddPointBtn">Record measurement at map click</button>
+        <div class="field-row"><div><label class="field-label" for="surveyRssi">Measured RSSI</label><div class="input-unit"><input id="surveyRssi" type="number" min="-110" max="-10" value="-65"><span>dBm</span></div></div><div><label class="field-label" for="surveyBand">Band</label><select id="surveyBand"><option value="2.4">2.4 GHz</option><option value="5">5 GHz</option></select></div></div>
+        <label class="button button-quiet button-full" for="surveyCsvFile">Import phone CSV</label><input id="surveyCsvFile" type="file" accept=".csv,text/csv" hidden>
+        <div id="surveyMeasurementList" class="optimizer-explanations"><span class="muted-note">No measurements added.</span></div>
+        <button class="button button-primary button-full" id="calibrateSurveyBtn">Fit parameters & residual map</button>
+        <div id="calibrationResults" class="optimizer-explanations">Calibration results will appear here.</div>
+        <button class="button button-small button-full" id="suggestMeasureNextBtn">Suggest where to measure next</button><div id="measureNextResult" class="field-help"></div>
+        <p class="field-help">Windows netsh signal percentage is only a rough dBm proxy, not calibrated RSSI. Prefer a phone survey export or calibrated receiver. Results are empirical and may overfit sparse measurements.</p>
+      </section>
+      <section id="routersPanel" class="inspector-content" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">WIRELESS</span><h2>Routers</h2></div><button class="button button-small button-primary" id="addRouterBtn">+ Add</button></div>
+        <p class="panel-description">Place any number of access points. Select a router to edit power, band and channel.</p>
+        <div id="routerList" class="router-list"></div>
+        <div class="settings-callout"><span class="callout-icon">i</span><span>Click <strong>Router</strong> on the left, then click the floor plan to place one at an exact location.</span></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="calibrationDialog" class="modal">
+    <form method="dialog" id="calibrationForm">
+      <div class="modal-header"><div><span class="eyebrow">BACKGROUND IMAGE</span><h2>Calibrate drawing scale</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <p>Enter the real-world distance between two points on the image, then click <strong>two matching points</strong> on the canvas. This calibrates the photo in metres.</p>
+      <label class="field-label" for="calibrationDistance">Distance between points</label><div class="input-unit"><input id="calibrationDistance" type="number" min="0.1" step="0.1" value="5" required><span>m</span></div>
+      <div class="modal-footer"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" id="beginCalibrationBtn" value="default">Pick two points</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

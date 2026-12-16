@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "layout_id": "open-plan-office",
+  "name": "Open-plan office with meeting rooms",
+  "walls": [
+    {"id": "south", "start": {"x": 0, "y": 0}, "end": {"x": 16, "y": 0}, "thickness_m": 0.18, "material": "concrete_rcc", "openings": [{"kind": "closed_door", "offset_m": 1.0, "width_m": 1.0, "material": "metal_door"}]},
+    {"id": "east", "start": {"x": 16, "y": 0}, "end": {"x": 16, "y": 10}, "thickness_m": 0.18, "material": "concrete_rcc"},
+    {"id": "north", "start": {"x": 16, "y": 10}, "end": {"x": 0, "y": 10}, "thickness_m": 0.18, "material": "concrete_rcc", "openings": [{"kind": "window", "offset_m": 2.0, "width_m": 2.4}]},
+    {"id": "west", "start": {"x": 0, "y": 10}, "end": {"x": 0, "y": 0}, "thickness_m": 0.18, "material": "concrete_rcc"},
+    {"id": "meeting-a-south", "start": {"x": 1, "y": 6}, "end": {"x": 5, "y": 6}, "thickness_m": 0.10, "material": "glass", "openings": [{"kind": "closed_door", "offset_m": 0.3, "width_m": 0.9}]},
+    {"id": "meeting-a-east", "start": {"x": 5, "y": 6}, "end": {"x": 5, "y": 9}, "thickness_m": 0.10, "material": "glass"},
+    {"id": "meeting-a-north", "start": {"x": 5, "y": 9}, "end": {"x": 1, "y": 9}, "thickness_m": 0.10, "material": "glass"},
+    {"id": "meeting-a-west", "start": {"x": 1, "y": 9}, "end": {"x": 1, "y": 6}, "thickness_m": 0.10, "material": "glass"},
+    {"id": "meeting-b-south", "start": {"x": 10, "y": 6}, "end": {"x": 14.5, "y": 6}, "thickness_m": 0.10, "material": "drywall", "openings": [{"kind": "doorway", "offset_m": 1.7, "width_m": 1.0}]},
+    {"id": "meeting-b-west", "start": {"x": 10, "y": 6}, "end": {"x": 10, "y": 9}, "thickness_m": 0.10, "material": "drywall"},
+    {"id": "meeting-b-north", "start": {"x": 10, "y": 9}, "end": {"x": 14.5, "y": 9}, "thickness_m": 0.10, "material": "drywall"},
+    {"id": "meeting-b-east", "start": {"x": 14.5, "y": 9}, "end": {"x": 14.5, "y": 6}, "thickness_m": 0.10, "material": "drywall"}
+  ],
+  "routers": [
+    {"id": "ap-west", "x": 4.0, "y": 3.0, "tx_power_dbm": 17, "band_ghz": 5, "channel": 36, "antenna_gain_dbi": 3},
+    {"id": "ap-east", "x": 12.2, "y": 3.0, "tx_power_dbm": 17, "band_ghz": 5, "channel": 44, "antenna_gain_dbi": 3}
+  ],
+  "room_labels": [
+    {"label": "Open desks", "x": 7.5, "y": 3.0},
+    {"label": "Meeting A", "x": 3.0, "y": 7.5},
+    {"label": "Meeting B", "x": 12.2, "y": 7.5}
+  ]
+}

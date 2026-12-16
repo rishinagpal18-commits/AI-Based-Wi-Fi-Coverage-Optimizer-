@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "log_level": "INFO",
+  "log_file": "logs/wifi_twin.log",
+  "cache_size": 16,
+  "default_engine": "physics",
+  "default_cell_size_m": 0.25,
+  "max_grid_cells": 1000000,
+  "cors_origin": "*",
+  "model_path": "models/wifi_twin_unet.onnx",
+  "offline_mode": true
+}

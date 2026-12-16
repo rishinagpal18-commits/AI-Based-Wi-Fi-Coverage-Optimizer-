@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "layout_id": "multi-router-floor",
+  "name": "Long floor with three access points",
+  "walls": [
+    {"id": "south", "start": {"x": 0, "y": 0}, "end": {"x": 20, "y": 0}, "thickness_m": 0.20, "material": "concrete_rcc"},
+    {"id": "east", "start": {"x": 20, "y": 0}, "end": {"x": 8, "y": 8}, "thickness_m": 0.20, "material": "concrete_rcc"},
+    {"id": "north", "start": {"x": 8, "y": 8}, "end": {"x": 0, "y": 8}, "thickness_m": 0.20, "material": "concrete_rcc", "openings": [{"kind": "window", "offset_m": 1.5, "width_m": 1.2}]},
+    {"id": "west", "start": {"x": 0, "y": 8}, "end": {"x": 0, "y": 0}, "thickness_m": 0.20, "material": "concrete_rcc"},
+    {"id": "divider-1", "start": {"x": 6.5, "y": 0.2}, "end": {"x": 6.5, "y": 7.8}, "thickness_m": 0.15, "material": "brick", "openings": [{"kind": "doorway", "offset_m": 3.0, "width_m": 1.0}]},
+    {"id": "divider-2", "start": {"x": 13.2, "y": 0.2}, "end": {"x": 13.2, "y": 3.8}, "thickness_m": 0.12, "material": "drywall", "openings": [{"kind": "closed_door", "offset_m": 1.1, "width_m": 0.85}]},
+    {"id": "short-divider", "start": {"x": 13.2, "y": 3.8}, "end": {"x": 19.5, "y": 3.8}, "thickness_m": 0.12, "material": "drywall"}
+  ],
+  "routers": [
+    {"id": "ap-1", "x": 3.2, "y": 3.0, "tx_power_dbm": 18, "band_ghz": 2.4, "channel": 1, "antenna_gain_dbi": 2},
+    {"id": "ap-2", "x": 9.8, "y": 5.6, "tx_power_dbm": 18, "band_ghz": 5, "channel": 36, "antenna_gain_dbi": 3},
+    {"id": "ap-3", "x": 16.8, "y": 2.0, "tx_power_dbm": 18, "band_ghz": 5, "channel": 44, "antenna_gain_dbi": 3}
+  ],
+  "room_labels": [
+    {"label": "West wing", "x": 3.0, "y": 6.5},
+    {"label": "Central area", "x": 9.5, "y": 2.0},
+    {"label": "East wing", "x": 16.5, "y": 6.5}
+  ]
+}

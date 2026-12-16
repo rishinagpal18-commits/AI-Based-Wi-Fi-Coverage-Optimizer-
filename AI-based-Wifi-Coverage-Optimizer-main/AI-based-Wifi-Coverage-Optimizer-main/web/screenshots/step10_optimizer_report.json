@@ -1,0 +1,73 @@
+{
+  "test": "step10_optimizer_smoke",
+  "status": "passed",
+  "preset": "2bhk",
+  "router_count": 2,
+  "walls": 10,
+  "ghost_router_count_before_apply": 2,
+  "router_count_after_apply": 2,
+  "ghosts_cleared_after_apply": true,
+  "physics_verified": true,
+  "proposal_engine_used": "physics_fallback",
+  "search_budget_s": 0.5,
+  "server_total_elapsed_s": 0.531,
+  "browser_elapsed_s": 0.6136,
+  "evaluations": 73,
+  "progress_dom_samples": 12,
+  "before_metrics": {
+    "coverage_percentage": 100,
+    "dead_area_m2": 0,
+    "p5_throughput_mbps": 65,
+    "median_throughput_mbps": 65,
+    "median_sinr_db": 61.59090042114258,
+    "roaming_overlap_percentage": 54.34173669467787,
+    "health_score": 100,
+    "total_area_m2": 89.25,
+    "coverage_class_percentages": {
+      "dead": 0,
+      "poor": 0,
+      "fair": 0,
+      "good": 0,
+      "excellent": 100
+    }
+  },
+  "after_metrics": {
+    "coverage_percentage": 100,
+    "dead_area_m2": 0,
+    "p5_throughput_mbps": 65,
+    "median_throughput_mbps": 65,
+    "median_sinr_db": 56.60743713378906,
+    "roaming_overlap_percentage": 64.9859943977591,
+    "health_score": 100,
+    "total_area_m2": 89.25,
+    "coverage_class_percentages": {
+      "dead": 0,
+      "poor": 0,
+      "fair": 0,
+      "good": 0,
+      "excellent": 100
+    }
+  },
+  "per_router_explanations": [
+    {
+      "router_id": "router-living",
+      "position_m": {
+        "x": 6.3,
+        "y": 3.5
+      },
+      "reason": "Placed at (6.30, 3.50) m in a legal room zone; channel 36 and 16 dBm were selected from the optimizer's candidate set.",
+      "verification": "physics re-score"
+    },
+    {
+      "router_id": "router-bedroom",
+      "position_m": {
+        "x": 0.7,
+        "y": 0.7
+      },
+      "reason": "Placed at (0.70, 0.70) m in a legal room zone; channel 6 and 16 dBm were selected from the optimizer's candidate set.",
+      "verification": "physics re-score"
+    }
+  ],
+  "browser_errors": [],
+  "note": "Actual API requests ran over HTTP to the local stdlib server. In this sandbox the UI source is injected into Playwright because local page navigation is restricted. Proposal scoring reports physics_fallback when no compatible ONNX model is present."
+}

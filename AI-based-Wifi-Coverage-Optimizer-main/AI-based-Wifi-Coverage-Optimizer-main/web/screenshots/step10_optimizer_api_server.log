@@ -1,0 +1,9 @@
+2026-10-10 12:48:55,378 INFO root wifi_twin stdlib API listening at http://127.0.0.1:50385
+2026-10-10 12:48:55,378 INFO root Routes: /api/health, /api/predict, /api/optimize, /api/optimize/stream, /api/analyze, /api/calibrate, /api/site-report, /api/materials, /api/presets, /api/layouts CRUD
+2026-10-10 12:48:55,378 INFO root Offline physics fallback enabled; NumPy/SciPy are required for the RF engine.
+2026-10-10 12:48:55,454 INFO root http "GET /api/health HTTP/1.1" 200 -
+2026-10-10 12:48:55,454 INFO root request method=GET path=/api/health status=200 elapsed_ms=0.704
+2026-10-10 12:48:56,442 INFO root http "POST /api/predict HTTP/1.1" 200 -
+2026-10-10 12:48:56,442 INFO root request method=POST path=/api/predict status=200 elapsed_ms=14.249
+2026-10-10 12:48:56,481 INFO root http "POST /api/optimize/stream HTTP/1.1" 200 -
+2026-10-10 12:48:57,026 INFO root request method=POST path=/api/optimize/stream status=200 elapsed_ms=544.868

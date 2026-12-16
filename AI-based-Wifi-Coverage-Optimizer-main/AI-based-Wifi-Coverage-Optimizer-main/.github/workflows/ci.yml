@@ -1,0 +1,33 @@
+name: wifi_twin CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install runtime and quality dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff
+        run: ruff check core/config.py core/site_report.py services/service.py api/server.py api/fastapi_app.py tools/generate_site_report.py tools/benchmark_step12.py tests/test_site_report.py tests/test_config.py
+      - name: Mypy
+        run: mypy --follow-imports=silent core/config.py core/site_report.py tools/generate_site_report.py
+      - name: Unit tests
+        run: python -m unittest discover -v
+      - name: Python compile check
+        run: python -m compileall -q core ml api services tools optimizer tests
+      - name: Browser editor smoke test
+        run: |
+          python -m playwright install --with-deps chromium
+          python web/tests/playwright_editor_smoke.py
+          python web/tests/playwright_heatmap_integration.py
+          python web/tests/playwright_optimizer_smoke.py
+          python web/tests/playwright_site_report.py

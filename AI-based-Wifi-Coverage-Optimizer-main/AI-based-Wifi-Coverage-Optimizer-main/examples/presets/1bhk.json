@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "walls": [
+    {
+      "id": "outer-south",
+      "start": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 9.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 1.0,
+          "width_m": 0.9,
+          "material": "wood"
+        }
+      ]
+    },
+    {
+      "id": "outer-east",
+      "start": {
+        "x": 9.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 9.0,
+        "y": 7.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 2.4499999999999997,
+          "width_m": 1.4
+        }
+      ]
+    },
+    {
+      "id": "outer-north",
+      "start": {
+        "x": 9.0,
+        "y": 7.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 7.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 4.05,
+          "width_m": 1.6
+        }
+      ]
+    },
+    {
+      "id": "outer-west",
+      "start": {
+        "x": 0.0,
+        "y": 7.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "partition-main",
+      "start": {
+        "x": 5.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 5.0,
+        "y": 7.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.1,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "partition-bed-living",
+      "start": {
+        "x": 0.0,
+        "y": 3.4
+      },
+      "end": {
+        "x": 5.0,
+        "y": 3.4
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.2,
+          "width_m": 0.85
+        }
+      ]
+    },
+    {
+      "id": "partition-kitchen",
+      "start": {
+        "x": 2.7,
+        "y": 3.4
+      },
+      "end": {
+        "x": 2.7,
+        "y": 7.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 1.2,
+          "width_m": 0.8
+        }
+      ]
+    },
+    {
+      "id": "partition-bath-x",
+      "start": {
+        "x": 5.0,
+        "y": 2.1
+      },
+      "end": {
+        "x": 9.0,
+        "y": 2.1
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 0.6,
+          "width_m": 0.75
+        }
+      ]
+    },
+    {
+      "id": "partition-bath-y",
+      "start": {
+        "x": 7.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 7.0,
+        "y": 2.1
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    }
+  ],
+  "routers": [
+    {
+      "id": "router-main",
+      "x": 4.0,
+      "y": 3.8,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 2.4,
+      "channel": 6,
+      "antenna_gain_dbi": 3.0
+    }
+  ],
+  "layout_id": "preset-1bhk",
+  "name": "1BHK apartment",
+  "room_labels": [
+    {
+      "label": "Room 1",
+      "x": 6.0,
+      "y": 1.0499999999999998
+    },
+    {
+      "label": "Room 2",
+      "x": 8.0,
+      "y": 1.0499999999999998
+    },
+    {
+      "label": "Room 3",
+      "x": 2.5,
+      "y": 1.7000000000000004
+    },
+    {
+      "label": "Room 4",
+      "x": 7.000000000000002,
+      "y": 4.550000000000001
+    },
+    {
+      "label": "Room 5",
+      "x": 1.3499999999999999,
+      "y": 5.2
+    },
+    {
+      "label": "Room 6",
+      "x": 3.8499999999999996,
+      "y": 5.199999999999999
+    }
+  ],
+  "metadata": {
+    "preset": true,
+    "notes": "Compact one-bedroom apartment with living area, kitchen, bathroom and exterior openings.",
+    "synthetic_demo_data": true
+  }
+}

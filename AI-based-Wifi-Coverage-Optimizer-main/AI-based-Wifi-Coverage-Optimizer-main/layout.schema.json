@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wifi-twin.local/schemas/layout-v1.schema.json",
+  "title": "wifi_twin floor layout v1",
+  "description": "Floor-plan geometry and Wi-Fi access points. All layout coordinates, thicknesses, offsets, widths, and distances are expressed in metres unless a field explicitly says pixels.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "units",
+    "walls",
+    "routers"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "units": {
+      "const": "m"
+    },
+    "layout_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/wall"
+      },
+      "minItems": 1
+    },
+    "routers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/router"
+      }
+    },
+    "room_labels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room_label"
+      }
+    },
+    "background_image": {
+      "$ref": "#/$defs/background_image"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional user-defined metadata.",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "point_m": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "wall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "start",
+        "end",
+        "thickness_m",
+        "material"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "$ref": "#/$defs/point_m"
+        },
+        "end": {
+          "$ref": "#/$defs/point_m"
+        },
+        "thickness_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string",
+          "enum": [
+            "drywall",
+            "brick",
+            "concrete_rcc",
+            "glass",
+            "wood",
+            "metal_door"
+          ]
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "offset_m",
+        "width_m"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "doorway",
+            "closed_door",
+            "window"
+          ]
+        },
+        "offset_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string",
+          "enum": [
+            "drywall",
+            "brick",
+            "concrete_rcc",
+            "glass",
+            "wood",
+            "metal_door"
+          ],
+          "description": "Optional material override for a closed door or window. Defaults are wood for closed_door and glass for window; doorway has no material loss."
+        }
+      }
+    },
+    "router": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "y",
+        "tx_power_dbm",
+        "band_ghz",
+        "channel",
+        "antenna_gain_dbi"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "tx_power_dbm": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 30
+        },
+        "band_ghz": {
+          "type": "number",
+          "enum": [
+            2.4,
+            5
+          ]
+        },
+        "channel": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 196
+        },
+        "antenna_gain_dbi": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 20
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "band_ghz": {
+                "const": 2.4
+              }
+            },
+            "required": [
+              "band_ghz"
+            ]
+          },
+          "then": {
+            "properties": {
+              "channel": {
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "band_ghz": {
+                "const": 5
+              }
+            },
+            "required": [
+              "band_ghz"
+            ]
+          },
+          "then": {
+            "properties": {
+              "channel": {
+                "enum": [
+                  36,
+                  40,
+                  44,
+                  48,
+                  52,
+                  56,
+                  60,
+                  64,
+                  100,
+                  104,
+                  108,
+                  112,
+                  116,
+                  120,
+                  124,
+                  128,
+                  132,
+                  136,
+                  140,
+                  144,
+                  149,
+                  153,
+                  157,
+                  161,
+                  165
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "room_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "background_image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "scale"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Image path relative to the layout JSON file or an application-managed asset root."
+        },
+        "scale": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pixel_start",
+            "pixel_end",
+            "distance_m"
+          ],
+          "properties": {
+            "pixel_start": {
+              "$ref": "#/$defs/pixel_point"
+            },
+            "pixel_end": {
+              "$ref": "#/$defs/pixel_point"
+            },
+            "distance_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "pixel_point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "method": "predict_rssi_grid full-call elapsed time, including grid creation and material JSON load",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "cell_size_m": 0.25,
+  "repeats_per_router_after_warmup": 7,
+  "presets": [
+    {
+      "preset": "1bhk",
+      "router_count": 1,
+      "cell_size_m": 0.25,
+      "per_router": [
+        {
+          "router_id": "router-main",
+          "median_seconds": 0.004409272999964742,
+          "min_seconds": 0.004376872999955594,
+          "max_seconds": 0.004457986000033998,
+          "repeats": 7,
+          "grid_shape": [
+            30,
+            38
+          ]
+        }
+      ],
+      "median_seconds_per_router": 0.004409272999964742
+    },
+    {
+      "preset": "office_floor",
+      "router_count": 3,
+      "cell_size_m": 0.25,
+      "per_router": [
+        {
+          "router_id": "ap-west",
+          "median_seconds": 0.006812312999954884,
+          "min_seconds": 0.006664989999990212,
+          "max_seconds": 0.007083792000003086,
+          "repeats": 7,
+          "grid_shape": [
+            50,
+            74
+          ]
+        },
+        {
+          "router_id": "ap-centre",
+          "median_seconds": 0.0065919410001242795,
+          "min_seconds": 0.006542245999980878,
+          "max_seconds": 0.006967776999999842,
+          "repeats": 7,
+          "grid_shape": [
+            50,
+            74
+          ]
+        },
+        {
+          "router_id": "ap-east",
+          "median_seconds": 0.00667537699996501,
+          "min_seconds": 0.006598070000109146,
+          "max_seconds": 0.006991693999907511,
+          "repeats": 7,
+          "grid_shape": [
+            50,
+            74
+          ]
+        }
+      ],
+      "median_seconds_per_router": 0.00667537699996501
+    },
+    {
+      "preset": "hostel_corridor",
+      "router_count": 2,
+      "cell_size_m": 0.25,
+      "per_router": [
+        {
+          "router_id": "ap-west",
+          "median_seconds": 0.014452903999881528,
+          "min_seconds": 0.014066470999978264,
+          "max_seconds": 0.014578623000033986,
+          "repeats": 7,
+          "grid_shape": [
+            34,
+            82
+          ]
+        },
+        {
+          "router_id": "ap-east",
+          "median_seconds": 0.014724241999829246,
+          "min_seconds": 0.014182586999822888,
+          "max_seconds": 0.014968461000080424,
+          "repeats": 7,
+          "grid_shape": [
+            34,
+            82
+          ]
+        }
+      ],
+      "median_seconds_per_router": 0.014588572999855387
+    }
+  ]
+}

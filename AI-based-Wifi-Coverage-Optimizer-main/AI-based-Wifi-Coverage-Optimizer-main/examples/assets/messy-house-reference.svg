@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#fffdf8"/>
+  <g stroke="#77736d" stroke-width="13" stroke-linecap="square" fill="none" opacity="0.85">
+    <path d="M90 115 L650 130 L675 475 L125 500 L90 350 Z"/>
+    <path d="M250 125 L260 420"/>
+    <path d="M260 325 L430 338 L645 340"/>
+    <path d="M475 345 L470 440 L590 442"/>
+  </g>
+  <g stroke="#2b8a9b" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M165 114 L225 116"/><path d="M495 126 L560 128"/><path d="M652 220 L657 280"/>
+  </g>
+  <g fill="#8b867f" font-family="Arial, sans-serif" font-size="19">
+    <text x="135" y="255">Living?</text><text x="320" y="225">Kitchen</text>
+    <text x="492" y="245">Bedroom</text><text x="500" y="405">Bath?</text>
+    <text x="92" y="555" font-size="15">Illustrative sketch background — use the scale reference to align measured geometry.</text>
+  </g>
+  <g stroke="#e0a12e" stroke-width="3" stroke-dasharray="7 5" fill="none"><path d="M100 100 L300 100"/></g>
+  <g fill="#e0a12e"><circle cx="100" cy="100" r="6"/><circle cx="300" cy="100" r="6"/></g>
+</svg>

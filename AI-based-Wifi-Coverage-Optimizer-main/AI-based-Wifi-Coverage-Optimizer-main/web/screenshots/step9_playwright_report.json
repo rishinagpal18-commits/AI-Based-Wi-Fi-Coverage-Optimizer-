@@ -1,0 +1,254 @@
+{
+  "result": "passed",
+  "api_base": "http://127.0.0.1:49147",
+  "workflow": [
+    "built four-wall room",
+    "added partition",
+    "placed two routers",
+    "called live /api/predict",
+    "rendered every mode",
+    "hover probe metrics populated",
+    "captured A",
+    "dragged router",
+    "observed drag preview update",
+    "observed sharp release update",
+    "captured B",
+    "enabled split-view A/B",
+    "dragged wall endpoint and received sharp refresh",
+    "exported PNG"
+  ],
+  "walls": 5,
+  "routers": 2,
+  "grid": {
+    "rows": 33,
+    "cols": 46,
+    "shape": [
+      33,
+      46
+    ],
+    "cell_size_m": 0.25,
+    "origin_x_m": 0.25,
+    "origin_y_m": -0.25,
+    "x_min_center_m": 0.375,
+    "y_min_center_m": -0.125,
+    "dtype": "float16",
+    "order": "C",
+    "requested_cell_size_m": 0.25,
+    "cell_size_source": "request",
+    "units": {
+      "best_server_rssi_dbm": "dBm",
+      "sinr_db": "dB",
+      "throughput_mbps": "Mbps"
+    }
+  },
+  "engine_used": "physics",
+  "stale_request_abort_test": {
+    "result": "passed",
+    "aborted_in_flight_requests": 1
+  },
+  "rssi_min_dbm": -36.9375,
+  "rssi_max_dbm": 0.95556640625,
+  "rssi_p50_dbm": -28.046875,
+  "measured_successful_prediction_updates": [
+    {
+      "latency_ms": 11.900000000372529,
+      "low_resolution": false,
+      "cache": "miss",
+      "engine_used": "physics",
+      "grid": {
+        "rows": 33,
+        "cols": 46,
+        "shape": [
+          33,
+          46
+        ],
+        "cell_size_m": 0.25,
+        "origin_x_m": 0.25,
+        "origin_y_m": -0.25,
+        "x_min_center_m": 0.375,
+        "y_min_center_m": -0.125,
+        "dtype": "float16",
+        "order": "C",
+        "requested_cell_size_m": 0.25,
+        "cell_size_source": "request",
+        "units": {
+          "best_server_rssi_dbm": "dBm",
+          "sinr_db": "dB",
+          "throughput_mbps": "Mbps"
+        }
+      }
+    },
+    {
+      "latency_ms": 6.300000000745058,
+      "low_resolution": false,
+      "cache": "hit",
+      "engine_used": "physics",
+      "grid": {
+        "rows": 33,
+        "cols": 46,
+        "shape": [
+          33,
+          46
+        ],
+        "cell_size_m": 0.25,
+        "origin_x_m": 0.25,
+        "origin_y_m": -0.25,
+        "x_min_center_m": 0.375,
+        "y_min_center_m": -0.125,
+        "dtype": "float16",
+        "order": "C",
+        "requested_cell_size_m": 0.25,
+        "cell_size_source": "request",
+        "units": {
+          "best_server_rssi_dbm": "dBm",
+          "sinr_db": "dB",
+          "throughput_mbps": "Mbps"
+        }
+      }
+    },
+    {
+      "latency_ms": 6.099999999627471,
+      "low_resolution": true,
+      "cache": "miss",
+      "engine_used": "physics",
+      "grid": {
+        "rows": 11,
+        "cols": 16,
+        "shape": [
+          11,
+          16
+        ],
+        "cell_size_m": 0.75,
+        "origin_x_m": 0.25,
+        "origin_y_m": -0.25,
+        "x_min_center_m": 0.625,
+        "y_min_center_m": 0.125,
+        "dtype": "float16",
+        "order": "C",
+        "requested_cell_size_m": 0.75,
+        "cell_size_source": "request",
+        "units": {
+          "best_server_rssi_dbm": "dBm",
+          "sinr_db": "dB",
+          "throughput_mbps": "Mbps"
+        }
+      }
+    },
+    {
+      "latency_ms": 11,
+      "low_resolution": false,
+      "cache": "miss",
+      "engine_used": "physics",
+      "grid": {
+        "rows": 33,
+        "cols": 46,
+        "shape": [
+          33,
+          46
+        ],
+        "cell_size_m": 0.25,
+        "origin_x_m": 0.25,
+        "origin_y_m": -0.25,
+        "x_min_center_m": 0.375,
+        "y_min_center_m": -0.125,
+        "dtype": "float16",
+        "order": "C",
+        "requested_cell_size_m": 0.25,
+        "cell_size_source": "request",
+        "units": {
+          "best_server_rssi_dbm": "dBm",
+          "sinr_db": "dB",
+          "throughput_mbps": "Mbps"
+        }
+      }
+    },
+    {
+      "latency_ms": 5.299999998882413,
+      "low_resolution": false,
+      "cache": "hit",
+      "engine_used": "physics",
+      "grid": {
+        "rows": 33,
+        "cols": 46,
+        "shape": [
+          33,
+          46
+        ],
+        "cell_size_m": 0.25,
+        "origin_x_m": 0.25,
+        "origin_y_m": -0.25,
+        "x_min_center_m": 0.375,
+        "y_min_center_m": -0.125,
+        "dtype": "float16",
+        "order": "C",
+        "requested_cell_size_m": 0.25,
+        "cell_size_source": "request",
+        "units": {
+          "best_server_rssi_dbm": "dBm",
+          "sinr_db": "dB",
+          "throughput_mbps": "Mbps"
+        }
+      }
+    },
+    {
+      "latency_ms": 7.900000000372529,
+      "low_resolution": false,
+      "cache": "miss",
+      "engine_used": "physics",
+      "grid": {
+        "rows": 33,
+        "cols": 46,
+        "shape": [
+          33,
+          46
+        ],
+        "cell_size_m": 0.25,
+        "origin_x_m": 0.25,
+        "origin_y_m": -0.25,
+        "x_min_center_m": 0.375,
+        "y_min_center_m": -0.125,
+        "dtype": "float16",
+        "order": "C",
+        "requested_cell_size_m": 0.25,
+        "cell_size_source": "request",
+        "units": {
+          "best_server_rssi_dbm": "dBm",
+          "sinr_db": "dB",
+          "throughput_mbps": "Mbps"
+        }
+      }
+    }
+  ],
+  "mode_switch_render_latency_ms": {
+    "signal": 49.9,
+    "best-server": 41.4,
+    "sinr": 39.3,
+    "throughput": 46.3,
+    "coverage": 42.1
+  },
+  "successful_update_latency_ms": [
+    11.9,
+    6.3,
+    6.1,
+    11,
+    5.3,
+    7.9
+  ],
+  "mean_successful_update_latency_ms": 8.08,
+  "png_export_bytes": 117992,
+  "browser_errors": [],
+  "screenshots": [
+    "step9_01_editor_start.png",
+    "step9_02_two_room_two_routers.png",
+    "step9_03_mode_signal.png",
+    "step9_04_mode_best_server.png",
+    "step9_05_mode_sinr.png",
+    "step9_06_mode_throughput.png",
+    "step9_07_mode_coverage.png",
+    "step9_08_drag_low_res_preview.png",
+    "step9_09_sharp_after_release.png",
+    "step9_10_ab_split_compare.png",
+    "step9_11_wall_edit_refresh.png"
+  ],
+  "notes": "Measurements are from this sandbox run and include browser fetch, JSON parsing and float16 decoding for successful predictions. The Playwright page injects the exact app files because sandbox Chromium blocks navigation to local URLs; API predictions still call the real stdlib HTTP server over localhost."
+}

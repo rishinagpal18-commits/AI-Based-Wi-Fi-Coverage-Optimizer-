@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "walls": [
+    {
+      "id": "outer-south",
+      "start": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 12.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 1.2,
+          "width_m": 0.9,
+          "material": "wood"
+        }
+      ]
+    },
+    {
+      "id": "outer-east",
+      "start": {
+        "x": 12.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 12.0,
+        "y": 9.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 3.15,
+          "width_m": 1.4
+        }
+      ]
+    },
+    {
+      "id": "outer-north",
+      "start": {
+        "x": 12.0,
+        "y": 9.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 9.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 5.4,
+          "width_m": 1.6
+        }
+      ]
+    },
+    {
+      "id": "outer-west",
+      "start": {
+        "x": 0.0,
+        "y": 9.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "partition-west",
+      "start": {
+        "x": 4.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 4.0,
+        "y": 9.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.9,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "partition-east",
+      "start": {
+        "x": 8.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 8.0,
+        "y": 9.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 3.8,
+          "width_m": 0.9
+        }
+      ]
+    },
+    {
+      "id": "horizontal-west",
+      "start": {
+        "x": 0.0,
+        "y": 4.5
+      },
+      "end": {
+        "x": 4.0,
+        "y": 4.5
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 2.5,
+          "width_m": 0.85
+        }
+      ]
+    },
+    {
+      "id": "horizontal-middle",
+      "start": {
+        "x": 4.0,
+        "y": 4.5
+      },
+      "end": {
+        "x": 8.0,
+        "y": 4.5
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 2.5,
+          "width_m": 0.85
+        }
+      ]
+    },
+    {
+      "id": "horizontal-east",
+      "start": {
+        "x": 8.0,
+        "y": 4.5
+      },
+      "end": {
+        "x": 12.0,
+        "y": 4.5
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 2.5,
+          "width_m": 0.85
+        }
+      ]
+    },
+    {
+      "id": "bath-a-x",
+      "start": {
+        "x": 8.0,
+        "y": 2.0
+      },
+      "end": {
+        "x": 12.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 0.6,
+          "width_m": 0.75
+        }
+      ]
+    },
+    {
+      "id": "bath-a-y",
+      "start": {
+        "x": 10.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 10.0,
+        "y": 2.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    }
+  ],
+  "routers": [
+    {
+      "id": "router-west",
+      "x": 2.0,
+      "y": 3.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 5.0,
+      "channel": 36,
+      "antenna_gain_dbi": 3.0
+    },
+    {
+      "id": "router-centre",
+      "x": 6.0,
+      "y": 5.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 5.0,
+      "channel": 44,
+      "antenna_gain_dbi": 3.0
+    },
+    {
+      "id": "router-east",
+      "x": 10.0,
+      "y": 6.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 2.4,
+      "channel": 1,
+      "antenna_gain_dbi": 3.0
+    }
+  ],
+  "layout_id": "preset-3bhk",
+  "name": "3BHK apartment",
+  "room_labels": [
+    {
+      "label": "Room 1",
+      "x": 9.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 2",
+      "x": 11.0,
+      "y": 1.0
+    },
+    {
+      "label": "Room 3",
+      "x": 2.0,
+      "y": 2.25
+    },
+    {
+      "label": "Room 4",
+      "x": 6.0,
+      "y": 2.25
+    },
+    {
+      "label": "Room 5",
+      "x": 10.0,
+      "y": 3.25
+    },
+    {
+      "label": "Room 6",
+      "x": 2.0,
+      "y": 6.75
+    },
+    {
+      "label": "Room 7",
+      "x": 6.0,
+      "y": 6.75
+    },
+    {
+      "label": "Room 8",
+      "x": 10.0,
+      "y": 6.75
+    }
+  ],
+  "metadata": {
+    "preset": true,
+    "notes": "Three-bedroom floor plan with three RF zones and a bathroom/utility area.",
+    "synthetic_demo_data": true
+  }
+}

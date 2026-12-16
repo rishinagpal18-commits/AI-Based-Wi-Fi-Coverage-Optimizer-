@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "walls": [
+    {
+      "id": "outer-south",
+      "start": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 7.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 1.0,
+          "width_m": 0.9,
+          "material": "wood"
+        }
+      ]
+    },
+    {
+      "id": "outer-east",
+      "start": {
+        "x": 7.0,
+        "y": 0.0
+      },
+      "end": {
+        "x": 7.0,
+        "y": 5.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 1.75,
+          "width_m": 1.4
+        }
+      ]
+    },
+    {
+      "id": "outer-north",
+      "start": {
+        "x": 7.0,
+        "y": 5.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 5.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick",
+      "openings": [
+        {
+          "kind": "window",
+          "offset_m": 3.15,
+          "width_m": 1.6
+        }
+      ]
+    },
+    {
+      "id": "outer-west",
+      "start": {
+        "x": 0.0,
+        "y": 5.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "thickness_m": 0.2,
+      "material": "brick"
+    },
+    {
+      "id": "sleep-zone-divider",
+      "start": {
+        "x": 3.4,
+        "y": 0.0
+      },
+      "end": {
+        "x": 3.4,
+        "y": 5.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "doorway",
+          "offset_m": 2.0,
+          "width_m": 1.0
+        }
+      ]
+    },
+    {
+      "id": "bathroom-west",
+      "start": {
+        "x": 4.2,
+        "y": 0.0
+      },
+      "end": {
+        "x": 4.2,
+        "y": 1.9
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "bathroom-north",
+      "start": {
+        "x": 4.2,
+        "y": 1.9
+      },
+      "end": {
+        "x": 6.5,
+        "y": 1.9
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "bathroom-east",
+      "start": {
+        "x": 6.5,
+        "y": 0.0
+      },
+      "end": {
+        "x": 6.5,
+        "y": 1.9
+      },
+      "thickness_m": 0.12,
+      "material": "drywall"
+    },
+    {
+      "id": "bathroom-south",
+      "start": {
+        "x": 4.2,
+        "y": 0.0
+      },
+      "end": {
+        "x": 6.5,
+        "y": 0.0
+      },
+      "thickness_m": 0.12,
+      "material": "drywall",
+      "openings": [
+        {
+          "kind": "closed_door",
+          "offset_m": 0.4,
+          "width_m": 0.75
+        }
+      ]
+    }
+  ],
+  "routers": [
+    {
+      "id": "router-main",
+      "x": 3.3,
+      "y": 3.0,
+      "tx_power_dbm": 18.0,
+      "band_ghz": 2.4,
+      "channel": 1,
+      "antenna_gain_dbi": 3.0
+    }
+  ],
+  "layout_id": "preset-studio",
+  "name": "Studio apartment",
+  "room_labels": [
+    {
+      "label": "Room 1",
+      "x": 5.35,
+      "y": 0.95
+    },
+    {
+      "label": "Room 2",
+      "x": 1.7,
+      "y": 2.5
+    },
+    {
+      "label": "Room 3",
+      "x": 5.151907556859868,
+      "y": 2.996955245781365
+    }
+  ],
+  "metadata": {
+    "preset": true,
+    "notes": "Small studio with sleep-zone divider and compact bathroom.",
+    "synthetic_demo_data": true
+  }
+}

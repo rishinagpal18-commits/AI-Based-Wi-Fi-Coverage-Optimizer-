@@ -1,0 +1,141 @@
+{
+  "benchmark": "wifi_twin_step12_physics_prediction",
+  "created_at_utc": "2026-10-10T12:43:47.794822+00:00",
+  "measurement_type": "real local execution timing; synthetic/example floor plans and physics simulator, not RF field measurements",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.44-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "engine": "physics",
+  "cell_size_m": 0.5,
+  "repeats_per_layout": 3,
+  "cache_enabled": false,
+  "results": [
+    {
+      "layout": "1bhk",
+      "walls": 9,
+      "routers": 1,
+      "grid_rows": 15,
+      "grid_cols": 19,
+      "grid_cells": 285,
+      "metrics": {
+        "coverage_percentage": 100.0,
+        "dead_area_m2": 0.0,
+        "health_score": 100.0,
+        "p5_throughput_mbps": 65.0
+      },
+      "timing": {
+        "min_ms": 3.395,
+        "median_ms": 3.669,
+        "mean_ms": 3.791,
+        "p95_ms": 4.31,
+        "max_ms": 4.31
+      }
+    },
+    {
+      "layout": "2bhk",
+      "walls": 10,
+      "routers": 2,
+      "grid_rows": 17,
+      "grid_cols": 21,
+      "grid_cells": 357,
+      "metrics": {
+        "coverage_percentage": 100.0,
+        "dead_area_m2": 0.0,
+        "health_score": 100.0,
+        "p5_throughput_mbps": 65.0
+      },
+      "timing": {
+        "min_ms": 7.478,
+        "median_ms": 7.63,
+        "mean_ms": 7.58,
+        "p95_ms": 7.632,
+        "max_ms": 7.632
+      }
+    },
+    {
+      "layout": "3bhk",
+      "walls": 11,
+      "routers": 3,
+      "grid_rows": 19,
+      "grid_cols": 25,
+      "grid_cells": 475,
+      "metrics": {
+        "coverage_percentage": 100.0,
+        "dead_area_m2": 0.0,
+        "health_score": 100.0,
+        "p5_throughput_mbps": 65.0
+      },
+      "timing": {
+        "min_ms": 19.018,
+        "median_ms": 19.127,
+        "mean_ms": 19.101,
+        "p95_ms": 19.159,
+        "max_ms": 19.159
+      }
+    },
+    {
+      "layout": "hostel_corridor",
+      "walls": 14,
+      "routers": 2,
+      "grid_rows": 17,
+      "grid_cols": 41,
+      "grid_cells": 697,
+      "metrics": {
+        "coverage_percentage": 100.0,
+        "dead_area_m2": 0.0,
+        "health_score": 100.0,
+        "p5_throughput_mbps": 86.7
+      },
+      "timing": {
+        "min_ms": 21.051,
+        "median_ms": 21.723,
+        "mean_ms": 21.924,
+        "p95_ms": 22.999,
+        "max_ms": 22.999
+      }
+    },
+    {
+      "layout": "office_floor",
+      "walls": 16,
+      "routers": 3,
+      "grid_rows": 25,
+      "grid_cols": 37,
+      "grid_cells": 925,
+      "metrics": {
+        "coverage_percentage": 100.0,
+        "dead_area_m2": 0.0,
+        "health_score": 100.0,
+        "p5_throughput_mbps": 65.0
+      },
+      "timing": {
+        "min_ms": 14.747,
+        "median_ms": 15.195,
+        "mean_ms": 15.255,
+        "p95_ms": 15.822,
+        "max_ms": 15.822
+      }
+    },
+    {
+      "layout": "studio",
+      "walls": 9,
+      "routers": 1,
+      "grid_rows": 11,
+      "grid_cols": 15,
+      "grid_cells": 165,
+      "metrics": {
+        "coverage_percentage": 100.0,
+        "dead_area_m2": 0.0,
+        "health_score": 100.0,
+        "p5_throughput_mbps": 65.0
+      },
+      "timing": {
+        "min_ms": 2.265,
+        "median_ms": 2.439,
+        "mean_ms": 2.532,
+        "p95_ms": 2.891,
+        "max_ms": 2.891
+      }
+    }
+  ]
+}
