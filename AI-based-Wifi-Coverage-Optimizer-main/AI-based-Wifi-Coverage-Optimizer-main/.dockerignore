@@ -1,0 +1,8 @@
+# Keep the image small and free of local/dev-only files.
+.git
+.github
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+logs

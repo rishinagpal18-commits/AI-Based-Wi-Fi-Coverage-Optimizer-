@@ -1,4 +1,11 @@
+import { API_BASE_STORAGE_KEY, defaultApiBase, isStaleSavedApiBase, normalizeApiBase, resolveApiBase } from './api-config.js';
+
 const $ = (id) => document.getElementById(id);
+// Every API request (predict, optimize + stream, calibrate, site report) uses
+// this one function, so there is a single place that decides the backend URL.
+function getApiBase() {
+    return normalizeApiBase($('apiBase')?.value) || defaultApiBase(window.location);
+}
 const canvas = $('editorCanvas');
 const ctx = canvas.getContext('2d');
 const wrap = $('canvasWrap');
@@ -575,8 +582,8 @@ async function runPrediction(lowResolution, requestId) {
     const start = performance.now();
     $('predictionStatus').textContent = lowResolution ? 'PREVIEW…' : 'PREDICTING…';
     $('predictionStatus').className = 'selection-chip prediction-running';
-    const apiBase = ($('apiBase').value || 'http://127.0.0.1:8000').trim().replace(/\/$/, '');
-    try { localStorage.setItem('wifi_twin_api_base', apiBase); } catch (e) {}
+    // Read only: saving here used to pin an old localhost URL forever.
+    const apiBase = getApiBase();
     try {
         const payload = { layout: deepCopy(layout), engine: $('predictionEngine').value, cell_size_m: lowResolution ? 0.75 : 0.25, include_png: false };
         const response = await fetch(`${apiBase}/api/predict`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
@@ -844,7 +851,7 @@ function clearSnapshots(){snapshotA=snapshotB=null;compareSnapshots=false;$('com
 async function exportSiteReport(){
   if(!layout.walls.length||!layout.routers.length){showToast('Add at least one wall and one router before exporting a site report.');return;}
   const button=$('exportSiteReportBtn');button.disabled=true;button.textContent='Generating site report…';
-  const apiBase=($('apiBase')?.value||'http://127.0.0.1:8000').trim().replace(/\/$/,'');
+  const apiBase=getApiBase();
   try{
     const response=await fetch(`${apiBase}/api/site-report`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({layout:deepCopy(layout),engine:$('predictionEngine')?.value||'physics',cell_size_m:0.5})});
     if(!response.ok){let detail={};try{detail=await response.json();}catch{}throw new Error(detail.message||detail.error||`HTTP ${response.status}`);}
@@ -932,7 +939,7 @@ function beginBackgroundCalibration(){if(!imageElement){showToast('Import a floo
 function handleFileImport(file){const reader=new FileReader();reader.onload=()=>{try{importLayoutObject(JSON.parse(reader.result));}catch(err){showToast(`Import failed: ${err.message}`);}};reader.onerror=()=>showToast('Could not read JSON file.');reader.readAsText(file);}
 function handleBackgroundUpload(file){const reader=new FileReader();reader.onload=()=>{const data=String(reader.result);photoCalibrated=false;edit(()=>{layout.background_image={path:data,scale:{pixel_start:[0,0],pixel_end:[100,0],distance_m:1}};},'Background photo added');loadBackground();photoCalibrated=false;setTimeout(()=>{if(imageElement){updatePhotoFit();draw();if(!$('calibrationDialog').open)$('calibrationDialog').showModal();}},160);};reader.onerror=()=>showToast('Could not read image file.');reader.readAsDataURL(file);}
 async function loadPreset(name){if(!name)return;try{const res=await fetch(`../examples/presets/${name}.json`);if(!res.ok)throw new Error(`Preset request failed (${res.status}).`);const raw=await res.json();importLayoutObject(raw);$('presetSelect').value=name;showToast(`${raw.name||titleCase(name)} loaded.`);}catch(err){showToast(`Could not load preset: ${err.message}. Start the project from its root directory with python -m http.server.`);}}
-function optimizerApiBase(){return ($('apiBase').value||'http://127.0.0.1:8000').trim().replace(/\/$/,'');}
+function optimizerApiBase(){return getApiBase();}
 function formatOptimizerMetric(value, suffix='', digits=1){return Number.isFinite(Number(value))?`${Number(value).toFixed(digits)}${suffix}`:'—';}
 function updateOptimizerMetrics(before,after){const fields=[['Coverage','coverage_percentage','%','optimizerBeforeCoverage','optimizerAfterCoverage'],['Dead area','dead_area_m2',' m²','optimizerBeforeDead','optimizerAfterDead'],['P5 throughput','p5_throughput_mbps',' Mbps','optimizerBeforeP5','optimizerAfterP5'],['Health','health_score',' / 100','optimizerBeforeHealth','optimizerAfterHealth']];for(const [label,key,suffix,bid,aid] of fields){$(bid).textContent=formatOptimizerMetric(before?.[key],suffix);$(aid).textContent=`After: ${formatOptimizerMetric(after?.[key],suffix)}`;}}
 function renderOptimizerExplanations(items){const container=$('optimizerExplanations');container.replaceChildren();if(!items?.length){const note=document.createElement('span');note.className='muted-note';note.textContent='No verified router explanation available.';container.append(note);return;}items.forEach((item,index)=>{const card=document.createElement('div');card.className='optimizer-router-explanation';const title=document.createElement('strong');title.textContent=`Router ${index+1} · ${item.router_id} · (${Number(item.position_m.x).toFixed(2)}, ${Number(item.position_m.y).toFixed(2)}) m`;const detail=document.createElement('p');detail.textContent=item.reason;const verified=document.createElement('p');verified.textContent=`Physics verification · ${item.verification}`;verified.style.marginTop='5px';verified.style.color='#6edcca';card.append(title,detail,verified);container.append(card);});}
@@ -950,8 +957,14 @@ function wire(){document.querySelectorAll('[data-tool]').forEach(b=>b.addEventLi
   document.querySelectorAll('[data-thickness]').forEach(b=>b.addEventListener('click',()=>{const t=Number(b.dataset.thickness),m=b.dataset.material;$('defaultThickness').value=t.toFixed(2);$('defaultMaterial').value=m;if(selectedWallIds().length){const ids=selectedWallIds();edit(()=>layout.walls.filter(w=>ids.includes(w.id)).forEach(w=>{w.thickness_m=t;w.material=m;}),'Wall preset applied');}else showToast('Preset set for new walls.');}));$('wallMaterial').addEventListener('change',e=>applyWallProperty('material',e.target.value));$('wallThickness').addEventListener('change',e=>{const v=clamp(Number(e.target.value)||.1,.03,1);e.target.value=v.toFixed(2);applyWallProperty('thickness_m',v);});$('addDoorwayBtn').addEventListener('click',()=>addSelectedWallOpening('doorway'));$('addWindowBtn').addEventListener('click',()=>addSelectedWallOpening('window'));$('addClosedDoorBtn').addEventListener('click',()=>addSelectedWallOpening('closed_door'));$('addRouterBtn').addEventListener('click',()=>{showPanel('properties');setTool('router');showToast('Click anywhere on the floor plan to place a router.');});$('deleteSelectedBtn').addEventListener('click',deleteSelection);$('deleteOpeningBtn').addEventListener('click',deleteSelection);
   document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.panel)));$('openingKind').addEventListener('change',e=>applyOpeningProperty('kind',e.target.value));$('openingOffset').addEventListener('change',e=>applyOpeningProperty('offset_m',Math.max(0,Number(e.target.value)||0)));$('openingWidth').addEventListener('change',e=>applyOpeningProperty('width_m',Math.max(.1,Number(e.target.value)||.9)));$('openingMaterial').addEventListener('change',e=>applyOpeningProperty('material',e.target.value));
   updateRouterChannelOptions();$('routerBand').addEventListener('change',()=>{updateRouterChannelOptions();applyRouterProperty('band_ghz',Number($('routerBand').value));});$('routerChannel').addEventListener('change',e=>applyRouterProperty('channel',Number(e.target.value)));$('routerPower').addEventListener('change',e=>applyRouterProperty('tx_power_dbm',clamp(Number(e.target.value)||18,-10,30)));$('routerGain').addEventListener('change',e=>applyRouterProperty('antenna_gain_dbi',clamp(Number(e.target.value)||3,-5,20)));$('routerX').addEventListener('change',e=>applyRouterPosition('x',Number(e.target.value)||0));$('routerY').addEventListener('change',e=>applyRouterPosition('y',Number(e.target.value)||0));$('routerName').addEventListener('change',e=>{const ids=selectedRouterIds();if(ids.length===1){layout.metadata.router_names[ids[0]]=e.target.value.trim()||ids[0];persist();refreshUI();draw();}});
-  try{const savedApi=localStorage.getItem('wifi_twin_api_base');if(savedApi)$('apiBase').value=savedApi;}catch(e){}
-  $('apiBase').addEventListener('change',()=>{try{localStorage.setItem('wifi_twin_api_base',$('apiBase').value.trim());}catch(e){}schedulePrediction(false,80);});
+  // Show the effective API address. A saved 127.0.0.1/localhost value is
+  // dropped when the page is served from a public host (e.g. Render).
+  let savedApi=null;try{savedApi=localStorage.getItem(API_BASE_STORAGE_KEY);if(savedApi&&isStaleSavedApiBase(savedApi,window.location)){localStorage.removeItem(API_BASE_STORAGE_KEY);savedApi=null;}}catch(e){}
+  $('apiBase').value=resolveApiBase(savedApi,window.location);
+  $('apiBase').addEventListener('change',()=>{const typed=normalizeApiBase($('apiBase').value),fallback=defaultApiBase(window.location);
+    // Empty or same-as-default input means "use the default"; only a real override is remembered.
+    try{if(!typed||typed===fallback)localStorage.removeItem(API_BASE_STORAGE_KEY);else localStorage.setItem(API_BASE_STORAGE_KEY,typed);}catch(e){}
+    $('apiBase').value=typed||fallback;schedulePrediction(false,80);});
   $('refreshPredictionBtn').addEventListener('click',()=>schedulePrediction(false,0));
   $('predictionEngine').addEventListener('change',()=>schedulePrediction(false,80));
   $('heatmapMode').addEventListener('change',()=>{renderHeatmapLegend();draw();updateHoverProbe(pointerScreen);});

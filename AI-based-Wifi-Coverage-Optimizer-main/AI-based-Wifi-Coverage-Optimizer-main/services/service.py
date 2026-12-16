@@ -6,6 +6,8 @@ remain NumPy/SciPy; FastAPI is deliberately not imported here.
 """
 from __future__ import annotations
 
+import dataclasses
+
 import base64
 import copy
 import hashlib
@@ -36,6 +38,15 @@ DEFAULT_LAYOUTS_DIR = ROOT / "data" / "layouts"
 MAX_GRID_CELLS = int(load_config().get("max_grid_cells", 1_000_000))
 MAX_REQUEST_BYTES = 10 * 1024 * 1024
 LAYOUT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$")
+
+
+def _with_fields(obj: Any, **changes: Any) -> Any:
+    """Return ``obj`` with fields changed; copies frozen dataclasses, edits namespaces."""
+    if dataclasses.is_dataclass(obj) and not isinstance(obj, type):
+        return dataclasses.replace(obj, **changes)
+    for key, value in changes.items():
+        setattr(obj, key, value)
+    return obj
 
 
 class ServiceError(Exception):
@@ -432,11 +443,19 @@ class WifiTwinService:
                 xx = next(iter(propagation.per_router.values())).x_coords_m
                 yy = next(iter(propagation.per_router.values())).y_coords_m
                 correction, confidence_db = predict_saved_residual(residual_model, xx, yy)
-                for router_id, layer in propagation.per_router.items():
-                    layer.rssi_dbm = np.asarray(layer.rssi_dbm, dtype=np.float32) + correction.astype(np.float32)
-                stacked_corrected = np.stack([propagation.per_router[rid].rssi_dbm for rid in propagation.router_ids], axis=0)
-                propagation.strongest_rssi_dbm = np.max(stacked_corrected, axis=0).astype(np.float32)
-                propagation.best_router_index = np.argmax(stacked_corrected, axis=0).astype(np.int16)
+                # Physics results are frozen dataclasses, so build corrected
+                # copies instead of assigning in place (assignment raised
+                # FrozenInstanceError and broke every prediction/PDF report
+                # for a calibrated layout).
+                corrected_layers = {
+                    router_id: _with_fields(layer, rssi_dbm=np.asarray(layer.rssi_dbm, dtype=np.float32)
+                                            + correction.astype(np.float32))
+                    for router_id, layer in propagation.per_router.items()
+                }
+                stacked_corrected = np.stack([corrected_layers[rid].rssi_dbm for rid in propagation.router_ids], axis=0)
+                propagation = _with_fields(propagation, per_router=corrected_layers,
+                                           strongest_rssi_dbm=np.max(stacked_corrected, axis=0).astype(np.float32),
+                                           best_router_index=np.argmax(stacked_corrected, axis=0).astype(np.int16))
             except (ValueError, np.linalg.LinAlgError, KeyError) as exc:
                 raise ServiceError(500, "calibration_model_invalid", f"Could not apply saved residual correction: {exc}") from exc
 

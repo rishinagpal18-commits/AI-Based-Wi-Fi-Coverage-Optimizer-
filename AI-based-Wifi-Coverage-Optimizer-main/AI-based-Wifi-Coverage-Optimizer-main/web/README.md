@@ -51,7 +51,7 @@ Then in a second window:
 run_editor.bat
 ```
 
-Open `http://127.0.0.1:8080/web/` and select the **WiFi** inspector tab. The default API URL is `http://127.0.0.1:8000`; change it in the panel if the backend is on another host/port.
+Open `http://127.0.0.1:8080/web/` and select the **WiFi** inspector tab. The API URL is chosen automatically (see `web/js/api-config.js`): when the backend serves the editor itself (`python -m api.server`, then open `http://127.0.0.1:8000/` — or the Render URL) it uses the page's own address; from the separate static server on port 8080 it uses `http://127.0.0.1:8000`. Type another address in the panel to override it; clear the field to go back to the default.
 
 The signal overlay refreshes after edits. Pointer drags use a debounced 0.75 m preview; release triggers a 0.25 m prediction. Previous fetch requests are aborted and sequence-number checks ignore stale responses. View modes include signal, best-server, SINR, throughput and coverage. Opacity, weak-zone highlighting, RSSI contours, hover probes, summary stats, A/B captures, split-view comparison and PNG export are available in the WiFi panel.
 

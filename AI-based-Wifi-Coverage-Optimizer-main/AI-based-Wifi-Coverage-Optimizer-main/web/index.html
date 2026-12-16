@@ -118,7 +118,7 @@
         <div class="panel-heading"><div><span class="eyebrow">LIVE ANALYSIS</span><h2>WiFi heatmap</h2></div><span class="selection-chip" id="predictionStatus">IDLE</span></div>
         <p class="panel-description">Predictions refresh while you edit. Dragging uses a coarser grid; releasing triggers a sharper result.</p>
         <label class="field-label" for="apiBase">API server</label>
-        <div class="api-row"><input id="apiBase" type="url" value="http://127.0.0.1:8000" aria-label="API server base URL"><button class="button button-small" id="refreshPredictionBtn">Refresh</button></div>
+        <div class="api-row"><input id="apiBase" type="url" value="" placeholder="Same address as this page" aria-label="API server base URL"><button class="button button-small" id="refreshPredictionBtn">Refresh</button></div>
         <div class="field-row">
           <div><label class="field-label" for="predictionEngine">Engine</label><select id="predictionEngine"><option value="physics">Physics</option><option value="ai">AI (fallback enabled)</option></select></div>
           <div><label class="field-label" for="heatmapMode">View mode</label><select id="heatmapMode"><option value="signal">Signal (dBm)</option><option value="best-server">Best-server</option><option value="sinr">SINR (dB)</option><option value="throughput">Throughput (Mbps)</option><option value="coverage">Coverage classes</option><option value="confidence">Calibration confidence</option></select></div>

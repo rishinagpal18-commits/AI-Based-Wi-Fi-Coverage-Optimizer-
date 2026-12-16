@@ -71,6 +71,17 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
                 config[key] = convert(os.environ[env_name])
             except (TypeError, ValueError) as exc:
                 raise ValueError(f"Invalid value for {env_name}: {os.environ[env_name]!r}") from exc
+    # Hosting platforms (Render, Heroku, Railway, Cloud Run) inject PORT and only
+    # route traffic to that port, so it wins over config.json and WIFITWIN_PORT.
+    # Such a platform must also reach the process from outside the container,
+    # so the host defaults to 0.0.0.0 unless WIFITWIN_HOST says otherwise.
+    if os.environ.get("PORT", "").strip():
+        try:
+            config["port"] = int(os.environ["PORT"])
+        except ValueError as exc:
+            raise ValueError(f"Invalid value for PORT: {os.environ['PORT']!r}") from exc
+        if "WIFITWIN_HOST" not in os.environ:
+            config["host"] = "0.0.0.0"
     if not isinstance(config.get("host"), str) or not config["host"].strip():
         raise ValueError("config host must be a non-empty string")
     if isinstance(config.get("port"), bool) or not isinstance(config.get("port"), int) or not 1 <= config["port"] <= 65535:
